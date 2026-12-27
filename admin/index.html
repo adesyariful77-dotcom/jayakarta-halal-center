@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
 if (sessionStorage.getItem('jhc_admin_auth') === '1') {
-  window.location.replace('/admin/dashboard.html');
+  window.location.replace('/admin/dashboard');
 }
 </script>
 <style>
@@ -70,7 +70,8 @@ loginForm.addEventListener('submit', e => {
   const pass = document.getElementById('adminPass').value;
   if (pass === ADMIN_PASS) {
     sessionStorage.setItem(AUTH_KEY, '1');
-    window.location.href = '/admin/dashboard.html';
+    sessionStorage.setItem('jhc_admin_pass', pass);
+    window.location.href = '/admin/dashboard';
   } else {
     loginErr.textContent = 'Kata sandi salah. Silakan coba lagi.';
     loginErr.hidden = false;
