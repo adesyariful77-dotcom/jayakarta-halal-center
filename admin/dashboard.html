@@ -104,13 +104,6 @@ dialog.editor::backdrop{background:rgba(10,28,30,.65);backdrop-filter:blur(2px)}
       <span class="pill-status" id="sourcePill">Memuat...</span>
     </div>
     <div class="top-actions">
-      <a class="btn btn-outline btn-sm" href="/" target="_blank" rel="noopener">Lihat Website &nearr;</a>
-      <button class="btn btn-sun btn-sm" type="button" id="btnExport">Export JSON</button>
-      <label class="btn btn-outline btn-sm" style="cursor:pointer">
-        Import JSON
-        <input type="file" id="importFile" accept="application/json,.json" hidden>
-      </label>
-      <button class="btn btn-outline btn-sm" type="button" id="btnReset">Reset Default</button>
       <button class="btn btn-outline btn-sm" type="button" id="btnLogout">Keluar</button>
     </div>
   </div>
@@ -256,7 +249,6 @@ import {
   DEFAULT_CONTENT,
   loadSiteContent,
   saveLocalContent,
-  clearLocalContent,
   getLocalContent
 } from '../src/site-content.js';
 
@@ -637,44 +629,6 @@ document.addEventListener('click', e => {
       persist('Urutan mitra diperbarui');
     }
   }
-});
-
-document.getElementById('btnExport').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify({ berita: content.berita, mitra: content.mitra }, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'site-content.json';
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast('File site-content.json berhasil diunduh');
-});
-
-document.getElementById('importFile').addEventListener('change', async e => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  try {
-    const text = await file.text();
-    const parsed = JSON.parse(text);
-    if (!Array.isArray(parsed?.berita) || !Array.isArray(parsed?.mitra)) {
-      throw new Error('Format JSON tidak sesuai');
-    }
-    content = { berita: parsed.berita, mitra: parsed.mitra };
-    persist('Data JSON berhasil diimpor');
-  } catch {
-    alert('Gagal membaca file JSON. Pastikan formatnya valid.');
-  }
-  e.target.value = '';
-});
-
-document.getElementById('btnReset').addEventListener('click', async () => {
-  if (!confirm('Kembalikan data berita dan mitra ke versi default/server?')) return;
-  clearLocalContent();
-  const loaded = await loadSiteContent();
-  content = { berita: loaded.berita, mitra: loaded.mitra };
-  updateSourcePill();
-  renderAll();
-  showToast('Data dikembalikan ke default');
 });
 
 loadSiteContent().then(loaded => {
