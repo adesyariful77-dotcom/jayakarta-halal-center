@@ -35,9 +35,9 @@ p{margin:0 0 1em;max-width:62ch}
 .btn svg{width:20px;height:20px;flex:none}
 
 /* nav */
-nav{position:sticky;top:0;z-index:10;background:#fff;color:#143e42;padding-inline:max(5vw,16px);box-shadow:0 1px 0 rgba(20,62,66,.12)}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:17px;white-space:nowrap}
+nav{position:sticky;top:0;z-index:30;background:#fff;color:#143e42;padding-inline:max(5vw,16px);box-shadow:0 1px 0 rgba(20,62,66,.12)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:17px;white-space:nowrap;flex-shrink:0}
 .logo img{height:48px;width:auto;flex:none}
 
 /* regulasi */
@@ -58,13 +58,31 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
 .soc svg{width:20px;height:20px}
 .contact a{text-decoration:none}
 .contact a:hover{text-decoration:underline}
-nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
-nav ul a{text-decoration:none;opacity:.8;font-weight:600}
-nav ul a:hover{opacity:1}
-nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
-@media(max-width:1080px){nav ul{display:none}nav .btn{margin-left:auto}}
-nav ul a,nav .btn{white-space:nowrap}
-@media(max-width:420px){.logo span{font-size:15px}nav .btn{padding:8px 14px}}
+nav .wrap>ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav .wrap>ul a{text-decoration:none;opacity:.8;font-weight:600;white-space:nowrap}
+nav .wrap>ul a:hover{opacity:1}
+nav .nav-cta{min-height:42px;padding:8px 18px;font-size:15px}
+nav .btn{white-space:nowrap}
+.nav-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.nav-toggle{display:none;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:8px 12px;border-radius:12px;border:1.5px solid rgba(20,62,66,.18);background:#f3f8f8;color:#143e42;font:inherit;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0;transition:background .15s ease,border-color .15s ease}
+.nav-toggle:hover{background:#e6f0f0;border-color:rgba(20,62,66,.32)}
+.nav-toggle svg{width:20px;height:20px;flex:none}
+.nav-toggle .icon-close{display:none}
+.nav-toggle[aria-expanded="true"]{background:#143e42;color:#fff;border-color:#143e42}
+.nav-toggle[aria-expanded="true"] .icon-menu{display:none}
+.nav-toggle[aria-expanded="true"] .icon-close{display:block}
+.mobile-backdrop{display:none;position:fixed;inset:0;z-index:25;background:rgba(11,36,39,.45);backdrop-filter:blur(2px)}
+.mobile-backdrop.is-open{display:block}
+.mobile-menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;color:#143e42;border-top:1px solid rgba(20,62,66,.1);box-shadow:0 18px 40px rgba(11,36,39,.18);padding:12px max(5vw,16px) 20px;max-height:calc(100dvh - 68px);overflow-y:auto}
+.mobile-menu.is-open{display:block}
+.mobile-menu ul{display:grid;gap:2px;list-style:none;margin:0;padding:0}
+.mobile-menu li a{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:10px 12px;border-radius:12px;text-decoration:none;font-weight:600;font-size:16px;color:#143e42}
+.mobile-menu li a:hover,.mobile-menu li a:focus-visible{background:#eef5f5}
+.mobile-menu li a::after{content:"\203A";font-size:20px;line-height:1;opacity:.45}
+.mobile-menu .mobile-cta{margin-top:14px;width:100%;justify-content:center}
+@media(max-width:1080px){nav .wrap>ul{display:none}.nav-toggle{display:inline-flex}}
+@media(max-width:640px){nav .wrap{min-height:62px;gap:10px}.logo{gap:8px;font-size:15px}.logo img{height:38px}nav .nav-cta{display:none}.mobile-menu{max-height:calc(100dvh - 62px)}}
+@media(max-width:360px){.logo span{font-size:13.5px}.nav-toggle{padding:8px 10px}.nav-toggle span{display:none}}
 
 /* hero */
 .hero{background:var(--em);color:#fff;position:relative;overflow:hidden}
@@ -305,7 +323,7 @@ dialog.reader::backdrop{background:rgba(10,28,30,.72);backdrop-filter:blur(3px)}
 </head>
 <body>
 
-<nav>
+<nav aria-label="Navigasi utama">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Jayakarta Halal Center, ke atas">
       <img src="img/jhc-logo.png" alt="" width="51" height="48">
@@ -321,9 +339,30 @@ dialog.reader::backdrop{background:rgba(10,28,30,.72);backdrop-filter:blur(3px)}
       <li><a href="#berita">Berita</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="btn sun" href="#cek">Konsultasi gratis</a>
+    <div class="nav-actions">
+      <a class="btn sun nav-cta" href="#cek">Konsultasi gratis</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu navigasi">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <ul>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#layanan">Layanan</a></li>
+      <li><a href="#portofolio">Portofolio</a></li>
+      <li><a href="#mitra">Mitra</a></li>
+      <li><a href="#alur">Alur</a></li>
+      <li><a href="#cek">Cek kesiapan</a></li>
+      <li><a href="#berita">Berita</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn sun mobile-cta" href="#cek">Konsultasi gratis</a>
   </div>
 </nav>
+<div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
 
 <header class="hero band" id="top">
   <div class="wrap">
@@ -1007,6 +1046,40 @@ loadSiteContent().then(content => {
 if (location.hash) {
   const slug = location.hash.slice(1);
   if (BERITA.some(b => b.slug === slug)) openArticle(slug);
+}
+
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileBackdrop = document.getElementById('mobileBackdrop');
+
+function setMobileMenuOpen(open) {
+  if (!navToggle || !mobileMenu || !mobileBackdrop) return;
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+  mobileMenu.hidden = !open;
+  mobileBackdrop.hidden = !open;
+  mobileMenu.classList.toggle('is-open', open);
+  mobileBackdrop.classList.toggle('is-open', open);
+}
+
+if (navToggle && mobileMenu && mobileBackdrop) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+    setMobileMenuOpen(!isOpen);
+  });
+  mobileBackdrop.addEventListener('click', () => setMobileMenuOpen(false));
+  mobileMenu.addEventListener('click', e => {
+    if (e.target.closest('a')) setMobileMenuOpen(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+      setMobileMenuOpen(false);
+      navToggle.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1080) setMobileMenuOpen(false);
+  });
 }
 </script>
 </body>
