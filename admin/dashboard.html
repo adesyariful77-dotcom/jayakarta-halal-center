@@ -104,10 +104,7 @@ dialog.editor::backdrop{background:rgba(10,28,30,.65);backdrop-filter:blur(2px)}
       <span class="pill-status" id="sourcePill">Memuat...</span>
     </div>
     <div class="top-actions">
-      <a class="btn btn-outline btn-sm" href="/" target="_blank" rel="noopener">Lihat Website &nearr;</a>
       <button class="btn btn-sun btn-sm" type="button" id="btnPublish">Publish ke Website</button>
-      <button class="btn btn-outline btn-sm" type="button" id="btnGithubToken">Token GitHub</button>
-      <button class="btn btn-outline btn-sm" type="button" id="btnReset">Reset Default</button>
       <button class="btn btn-outline btn-sm" type="button" id="btnLogout">Keluar</button>
     </div>
   </div>
@@ -679,7 +676,6 @@ function openGithubModal() {
   githubModal.showModal();
 }
 
-document.getElementById('btnGithubToken').addEventListener('click', openGithubModal);
 document.getElementById('gModalClose').addEventListener('click', () => githubModal.close());
 document.getElementById('gCancel').addEventListener('click', () => githubModal.close());
 document.getElementById('gClearToken').addEventListener('click', () => {
@@ -728,7 +724,9 @@ async function publishToGithub(token) {
     if (!putRes.ok) {
       const err = await putRes.json().catch(() => ({}));
       if (putRes.status === 401 || putRes.status === 403) {
-        throw new Error('Token GitHub tidak valid, kedaluwarsa, atau belum memiliki izin Contents: Read and write.');
+        const authErr = new Error('Token GitHub tidak valid, kedaluwarsa, atau belum memiliki izin Contents: Read and write.');
+        authErr.isAuthError = true;
+        throw authErr;
       }
       throw new Error(err.message || `Gagal mempublish ke GitHub (${putRes.status})`);
     }
@@ -736,6 +734,9 @@ async function publishToGithub(token) {
     showToast('Berhasil dipublish! Website akan live otomatis dalam ±1 menit.');
   } catch (err) {
     alert(`Gagal Publish ke Website:\n${err.message}`);
+    if (err.isAuthError) {
+      openGithubModal();
+    }
   } finally {
     btnPublish.disabled = false;
     btnPublish.textContent = 'Publish ke Website';
@@ -759,16 +760,6 @@ document.getElementById('githubForm').addEventListener('submit', e => {
   localStorage.setItem(GH_TOKEN_KEY, token);
   githubModal.close();
   publishToGithub(token);
-});
-
-document.getElementById('btnReset').addEventListener('click', async () => {
-  if (!confirm('Kembalikan data berita dan mitra ke versi default/server?')) return;
-  clearLocalContent();
-  const loaded = await loadSiteContent();
-  content = { berita: loaded.berita, mitra: loaded.mitra };
-  updateSourcePill();
-  renderAll();
-  showToast('Data dikembalikan ke default');
 });
 
 loadSiteContent().then(loaded => {
