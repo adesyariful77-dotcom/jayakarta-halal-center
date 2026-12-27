@@ -105,11 +105,8 @@ dialog.editor::backdrop{background:rgba(10,28,30,.65);backdrop-filter:blur(2px)}
     </div>
     <div class="top-actions">
       <a class="btn btn-outline btn-sm" href="/" target="_blank" rel="noopener">Lihat Website &nearr;</a>
-      <button class="btn btn-sun btn-sm" type="button" id="btnExport">Export JSON</button>
-      <label class="btn btn-outline btn-sm" style="cursor:pointer">
-        Import JSON
-        <input type="file" id="importFile" accept="application/json,.json" hidden>
-      </label>
+      <button class="btn btn-sun btn-sm" type="button" id="btnPublish">Publish ke Website</button>
+      <button class="btn btn-outline btn-sm" type="button" id="btnGithubToken">Token GitHub</button>
       <button class="btn btn-outline btn-sm" type="button" id="btnReset">Reset Default</button>
       <button class="btn btn-outline btn-sm" type="button" id="btnLogout">Keluar</button>
     </div>
@@ -118,7 +115,7 @@ dialog.editor::backdrop{background:rgba(10,28,30,.65);backdrop-filter:blur(2px)}
 
 <main class="main">
   <div class="notice">
-    <p><strong>Cara Kerja Penyimpanan:</strong> Setiap perubahan otomatis tersimpan sebagai <strong>Preview Lokal</strong> di browser ini (langsung terlihat saat Anda membuka halaman utama). Untuk menerbitkan perubahan ke semua pengunjung di server hosting <code>jhc.co.id</code>, klik <strong>Export JSON</strong> lalu unggah file <code>site-content.json</code> ke folder <code>data/</code> di server.</p>
+    <p><strong>Cara Kerja Penyimpanan:</strong> Setiap perubahan otomatis tersimpan sebagai <strong>Preview Lokal</strong> di browser ini (langsung terlihat saat Anda membuka halaman utama). Untuk menayangkan perubahan ke semua pengunjung <code>jhc.co.id</code>, klik <strong>Publish ke Website</strong> agar otomatis terkirim ke GitHub dan dideploy oleh Vercel.</p>
   </div>
 
   <div class="tabs" role="tablist">
@@ -245,6 +242,25 @@ dialog.editor::backdrop{background:rgba(10,28,30,.65);backdrop-filter:blur(2px)}
     <div class="ed-foot">
       <button class="btn btn-outline" type="button" id="mCancel">Batal</button>
       <button class="btn btn-sun" type="submit">Simpan Mitra</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="editor" id="githubModal" aria-labelledby="gModalTitle">
+  <div class="ed-head">
+    <h3 id="gModalTitle">Pengaturan Token GitHub</h3>
+    <button class="btn btn-outline btn-sm" type="button" id="gModalClose">&times;</button>
+  </div>
+  <form class="ed-body" id="githubForm">
+    <p style="margin:0 0 14px;font-size:13px;color:var(--soft)">Masukkan <strong>Fine-grained Personal Access Token</strong> GitHub untuk repository <code>adesyariful77-dotcom/jayakarta-halal-center</code> dengan izin <strong>Contents: Read and write</strong>. Token hanya disimpan secara lokal di browser ini.</p>
+    <div class="field">
+      <label for="gToken">Personal Access Token (PAT)</label>
+      <input type="password" id="gToken" required placeholder="github_pat_..." autocomplete="off">
+    </div>
+    <div class="ed-foot">
+      <button class="btn btn-danger btn-sm" type="button" id="gClearToken" style="margin-right:auto">Hapus Token</button>
+      <button class="btn btn-outline" type="button" id="gCancel">Batal</button>
+      <button class="btn btn-sun" type="submit">Simpan &amp; Publish</button>
     </div>
   </form>
 </dialog>
@@ -639,32 +655,110 @@ document.addEventListener('click', e => {
   }
 });
 
-document.getElementById('btnExport').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify({ berita: content.berita, mitra: content.mitra }, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'site-content.json';
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast('File site-content.json berhasil diunduh');
+const GH_TOKEN_KEY = 'jhc_github_token_v1';
+const GH_CONFIG = {
+  owner: 'adesyariful77-dotcom',
+  repo: 'jayakarta-halal-center',
+  branch: 'main',
+  path: 'public/data/site-content.json'
+};
+
+function toBase64Utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+const githubModal = document.getElementById('githubModal');
+const gTokenInput = document.getElementById('gToken');
+const btnPublish = document.getElementById('btnPublish');
+
+function openGithubModal() {
+  gTokenInput.value = localStorage.getItem(GH_TOKEN_KEY) || '';
+  githubModal.showModal();
+}
+
+document.getElementById('btnGithubToken').addEventListener('click', openGithubModal);
+document.getElementById('gModalClose').addEventListener('click', () => githubModal.close());
+document.getElementById('gCancel').addEventListener('click', () => githubModal.close());
+document.getElementById('gClearToken').addEventListener('click', () => {
+  localStorage.removeItem(GH_TOKEN_KEY);
+  gTokenInput.value = '';
+  showToast('Token GitHub dihapus dari browser');
+  githubModal.close();
 });
 
-document.getElementById('importFile').addEventListener('change', async e => {
-  const file = e.target.files?.[0];
-  if (!file) return;
+async function publishToGithub(token) {
+  const apiUrl = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${GH_CONFIG.path}`;
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+
+  btnPublish.disabled = true;
+  btnPublish.textContent = 'Mempublish...';
+
   try {
-    const text = await file.text();
-    const parsed = JSON.parse(text);
-    if (!Array.isArray(parsed?.berita) || !Array.isArray(parsed?.mitra)) {
-      throw new Error('Format JSON tidak sesuai');
+    let sha;
+    const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(GH_CONFIG.branch)}`, { headers });
+    if (getRes.ok) {
+      const existing = await getRes.json();
+      sha = existing.sha;
+    } else if (getRes.status !== 404) {
+      const err = await getRes.json().catch(() => ({}));
+      throw new Error(err.message || `Gagal membaca file di GitHub (${getRes.status})`);
     }
-    content = { berita: parsed.berita, mitra: parsed.mitra };
-    persist('Data JSON berhasil diimpor');
-  } catch {
-    alert('Gagal membaca file JSON. Pastikan formatnya valid.');
+
+    const payloadJson = JSON.stringify({ berita: content.berita, mitra: content.mitra }, null, 2) + '\n';
+    const putBody = {
+      message: `chore: update site-content.json via admin (${new Date().toISOString().slice(0, 16).replace('T', ' ')})`,
+      content: toBase64Utf8(payloadJson),
+      branch: GH_CONFIG.branch,
+      ...(sha ? { sha } : {})
+    };
+
+    const putRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify(putBody)
+    });
+
+    if (!putRes.ok) {
+      const err = await putRes.json().catch(() => ({}));
+      if (putRes.status === 401 || putRes.status === 403) {
+        throw new Error('Token GitHub tidak valid, kedaluwarsa, atau belum memiliki izin Contents: Read and write.');
+      }
+      throw new Error(err.message || `Gagal mempublish ke GitHub (${putRes.status})`);
+    }
+
+    showToast('Berhasil dipublish! Website akan live otomatis dalam ±1 menit.');
+  } catch (err) {
+    alert(`Gagal Publish ke Website:\n${err.message}`);
+  } finally {
+    btnPublish.disabled = false;
+    btnPublish.textContent = 'Publish ke Website';
   }
-  e.target.value = '';
+}
+
+btnPublish.addEventListener('click', () => {
+  const token = localStorage.getItem(GH_TOKEN_KEY);
+  if (!token) {
+    openGithubModal();
+    return;
+  }
+  if (!confirm('Publish semua perubahan Berita & Mitra ke website live (GitHub + Vercel)?')) return;
+  publishToGithub(token);
+});
+
+document.getElementById('githubForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const token = gTokenInput.value.trim();
+  if (!token) return;
+  localStorage.setItem(GH_TOKEN_KEY, token);
+  githubModal.close();
+  publishToGithub(token);
 });
 
 document.getElementById('btnReset').addEventListener('click', async () => {
