@@ -86,8 +86,24 @@ nav .btn{white-space:nowrap}
 
 /* hero */
 .hero{background:var(--em);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.2'%3E%3Cpath d='M40 8l9 23 23 9-23 9-9 23-9-23-23-9 23-9z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E")}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(11,36,39,.88) 0%,rgba(20,62,66,.78) 52%,rgba(20,62,66,.62) 100%)}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center 28%;opacity:0;transform:scale(1);animation:heroSlide 30s infinite ease-in-out;will-change:opacity,transform}
+.hero-slide:nth-child(1){animation-delay:-1.5s}
+.hero-slide:nth-child(2){animation-delay:4.5s}
+.hero-slide:nth-child(3){animation-delay:10.5s}
+.hero-slide:nth-child(4){animation-delay:16.5s}
+.hero-slide:nth-child(5){animation-delay:22.5s}
+@keyframes heroSlide{
+  0%{opacity:0;transform:scale(1)}
+  5%{opacity:1}
+  20%{opacity:1}
+  25%{opacity:0;transform:scale(1.08)}
+  100%{opacity:0;transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.hero-slide{animation:none!important;transform:none!important}.hero-slide:first-child{opacity:1}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.2'%3E%3Cpath d='M40 8l9 23 23 9-23 9-9 23-9-23-23-9 23-9z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E")}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero p{font-size:18px;color:#cde3e3}
 .hero .tag{font-size:clamp(42px,6.6vw,80px);line-height:1;font-weight:800;color:var(--sun);margin-bottom:22px;letter-spacing:-.02em}
 .hero .tag span{display:block}
@@ -382,6 +398,13 @@ dialog.reader::backdrop{background:rgba(10,28,30,.72);backdrop-filter:blur(3px)}
 <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
 
 <header class="hero band" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-slide" style="background-image:url('img/hero/hero-1.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('img/hero/hero-2.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('img/hero/hero-3.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('img/hero/hero-4.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('img/hero/hero-5.jpg')"></div>
+  </div>
   <div class="wrap">
     <div>
       <h1 class="tag"><span>Solusi Halal Brand</span> <span>Handal, Cepat, Legal</span></h1>
