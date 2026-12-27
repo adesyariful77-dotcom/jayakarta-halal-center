@@ -129,7 +129,7 @@ nav .btn{white-space:nowrap}
 .misi details summary::after,.misi details[open] summary::after{content:none;display:none}
 .misi details summary{padding:4px 0;min-height:0}
 .misi summary::before{content:counter(m);width:40px;height:40px;border-radius:50%;background:var(--sun);color:var(--sun-ink);font-weight:800;display:grid;place-items:center}
-.misi summary:hover .mt{color:var(--em2)}
+@media(hover:hover){.misi summary:hover .mt{color:light-dark(var(--em2),var(--sun))}}
 .misi summary:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:8px}
 .misi .tg{width:26px;height:26px;border:2px solid currentColor;border-radius:6px;position:relative;opacity:.8}
 .misi .tg::before,.misi .tg::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:currentColor;transform:translate(-50%,-50%)}
