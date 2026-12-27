@@ -257,8 +257,20 @@ footer .copy{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-t
 .featured-news h3{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin-bottom:12px}
 .featured-news p{color:var(--soft);margin-bottom:18px}
 @media(max-width:780px){.featured-news{grid-template-columns:minmax(0,1fr)}}
-.news-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
-.news-card{background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border:1px solid var(--line)}
+.news-slider-wrap{position:relative}
+.news-cards{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:4px}
+.news-cards::-webkit-scrollbar{display:none}
+.news-card{flex:0 0 calc((100% - 36px) / 3);scroll-snap-align:start;background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border:1px solid var(--line)}
+@media(max-width:960px){.news-card{flex:0 0 calc((100% - 18px) / 2)}}
+@media(max-width:640px){.news-card{flex:0 0 100%}}
+.news-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.news-nav[hidden]{display:none}
+.news-dots{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.news-dot{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .25s,background-color .25s}
+.news-dot[aria-current="true"]{width:26px;background:var(--sun)}
+.news-arrows{display:flex;gap:8px}
+.news-arrow{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.news-arrow:hover{border-color:var(--sun);background:var(--card)}
 .news-img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 28%;border-radius:12px;display:block;margin-bottom:14px;background:var(--em)}
 .news-meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--soft);margin-bottom:8px}
 .news-cat{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--em);color:#fff}
@@ -545,7 +557,16 @@ dialog.reader::backdrop{background:rgba(10,28,30,.72);backdrop-filter:blur(3px)}
       </div>
     </div>
     <div id="featuredSlot"></div>
-    <div class="news-cards" id="newsGrid"></div>
+    <div class="news-slider-wrap" id="newsSliderWrap">
+      <div class="news-cards" id="newsGrid"></div>
+      <div class="news-nav" id="newsNav" hidden>
+        <div class="news-dots" id="newsDots" aria-label="Navigasi slide berita"></div>
+        <div class="news-arrows">
+          <button class="news-arrow" type="button" id="newsPrev" aria-label="Berita sebelumnya">&larr;</button>
+          <button class="news-arrow" type="button" id="newsNext" aria-label="Berita berikutnya">&rarr;</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -736,9 +757,57 @@ let query = '';
 const catFilters = document.getElementById('catFilters');
 const searchInput = document.getElementById('newsSearch');
 const featuredSlot = document.getElementById('featuredSlot');
+const sliderWrap = document.getElementById('newsSliderWrap');
 const newsGrid = document.getElementById('newsGrid');
+const newsNav = document.getElementById('newsNav');
+const newsDots = document.getElementById('newsDots');
+const newsPrev = document.getElementById('newsPrev');
+const newsNext = document.getElementById('newsNext');
 const modal = document.getElementById('readerModal');
 const readerClose = document.getElementById('readerClose');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let autoTimer = null;
+let isPaused = false;
+
+function getStepSize() {
+  const firstCard = newsGrid.querySelector('.news-card');
+  return firstCard ? firstCard.offsetWidth + 18 : 340;
+}
+
+function updateDots() {
+  const dots = newsDots.querySelectorAll('.news-dot');
+  if (!dots.length) return;
+  const step = getStepSize();
+  const idx = Math.min(dots.length - 1, Math.max(0, Math.round(newsGrid.scrollLeft / step)));
+  dots.forEach((d, i) => d.setAttribute('aria-current', i === idx ? 'true' : 'false'));
+}
+
+function slideBy(dir) {
+  const maxScroll = newsGrid.scrollWidth - newsGrid.clientWidth;
+  if (maxScroll <= 4) return;
+  const step = getStepSize();
+  if (dir > 0 && newsGrid.scrollLeft >= maxScroll - 8) {
+    newsGrid.scrollTo({ left: 0, behavior: 'smooth' });
+  } else if (dir < 0 && newsGrid.scrollLeft <= 8) {
+    newsGrid.scrollTo({ left: maxScroll, behavior: 'smooth' });
+  } else {
+    newsGrid.scrollBy({ left: dir * step, behavior: 'smooth' });
+  }
+}
+
+function stopAutoSlide() {
+  if (autoTimer) {
+    clearInterval(autoTimer);
+    autoTimer = null;
+  }
+}
+
+function startAutoSlide() {
+  stopAutoSlide();
+  if (reducedMotion || isPaused || modal.open) return;
+  if (newsGrid.scrollWidth - newsGrid.clientWidth <= 8) return;
+  autoTimer = setInterval(() => slideBy(1), 4000);
+}
 
 function renderCats() {
   catFilters.innerHTML = categories
@@ -784,6 +853,8 @@ function renderList() {
 
   if (!rest.length && !featured) {
     newsGrid.innerHTML = `<div class="news-empty">Tidak ada artikel yang cocok dengan pencarian Anda. Coba kata kunci lain atau pilih kategori <strong>Semua</strong>.</div>`;
+    newsNav.hidden = true;
+    stopAutoSlide();
     return;
   }
 
@@ -803,6 +874,21 @@ function renderList() {
         <button class="news-more" type="button" data-open="${item.slug}">Baca selengkapnya &rarr;</button>
       </div>
     </article>`).join('');
+
+  newsGrid.scrollLeft = 0;
+  if (rest.length > 1) {
+    newsNav.hidden = false;
+    newsDots.innerHTML = rest.map((_, i) =>
+      `<button class="news-dot" type="button" data-slide="${i}" aria-label="Slide ${i + 1}" aria-current="${i === 0 ? 'true' : 'false'}"></button>`
+    ).join('');
+  } else {
+    newsNav.hidden = true;
+    newsDots.innerHTML = '';
+  }
+  requestAnimationFrame(() => {
+    updateDots();
+    startAutoSlide();
+  });
 }
 
 function openArticle(slug) {
@@ -831,12 +917,36 @@ function openArticle(slug) {
   }).join('');
 
   if (!modal.open) modal.showModal();
+  stopAutoSlide();
   modal.querySelector('.reader-body').scrollTop = 0;
 }
 
 function closeArticle() {
   if (modal.open) modal.close();
+  startAutoSlide();
 }
+
+newsPrev.addEventListener('click', () => {
+  slideBy(-1);
+  startAutoSlide();
+});
+newsNext.addEventListener('click', () => {
+  slideBy(1);
+  startAutoSlide();
+});
+newsDots.addEventListener('click', e => {
+  const dot = e.target.closest('[data-slide]');
+  if (!dot) return;
+  const idx = Number(dot.dataset.slide);
+  newsGrid.scrollTo({ left: idx * getStepSize(), behavior: 'smooth' });
+  startAutoSlide();
+});
+newsGrid.addEventListener('scroll', updateDots, { passive: true });
+sliderWrap.addEventListener('mouseenter', () => { isPaused = true; stopAutoSlide(); });
+sliderWrap.addEventListener('mouseleave', () => { isPaused = false; startAutoSlide(); });
+sliderWrap.addEventListener('focusin', () => { isPaused = true; stopAutoSlide(); });
+sliderWrap.addEventListener('focusout', () => { isPaused = false; startAutoSlide(); });
+window.addEventListener('resize', () => { updateDots(); startAutoSlide(); });
 
 catFilters.addEventListener('click', e => {
   const btn = e.target.closest('[data-cat]');
