@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artikel &amp; Berita Halal — Jayakarta Halal Center</title>
+<meta name="description" content="Kumpulan berita terbaru regulasi sertifikasi halal BPJPH, skema self declare UMKM, SJPH, dan perkembangan industri halal Indonesia.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b2427);--ink:light-dark(#102f31,#ecf4f4);--soft:light-dark(#4a6466,#a9c4c5);
+--em:#143e42;--em2:#1d5559;--sun:#f58a34;--sun-ink:#2a1200;--card:light-dark(#eef5f5,#12373a);--line:light-dark(#d6e4e4,#1f4a4e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:65ch}
+.band{padding-block:clamp(40px,5.5vw,76px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;line-height:1.2;font-family:inherit;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.sun{background:var(--sun);color:var(--sun-ink)}
+.sun:hover{background:#ff9d4d}
+.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+.outline{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.outline:hover{box-shadow:inset 0 0 0 1.5px var(--sun)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:#fff;color:#143e42;padding-inline:max(5vw,16px);box-shadow:0 1px 0 rgba(20,62,66,.12)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:17px;white-space:nowrap}
+.logo img{height:48px;width:auto;flex:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;opacity:.8;font-weight:600;white-space:nowrap}
+nav ul a:hover,nav ul a.active{opacity:1;color:var(--em)}
+nav ul a.active{text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px;text-decoration-thickness:2.5px}
+nav .btn{min-height:42px;padding:8px 18px;font-size:15px;white-space:nowrap}
+@media(max-width:1080px){nav ul{display:none}nav .btn{margin-left:auto}}
+@media(max-width:420px){.logo span{font-size:15px}nav .btn{padding:8px 14px}}
+
+/* page header */
+.page-head{background:var(--em);color:#fff;position:relative;overflow:hidden}
+.page-head::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.2'%3E%3Cpath d='M40 8l9 23 23 9-23 9-9 23-9-23-23-9 23-9z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E")}
+.page-head .wrap{position:relative}
+.crumb{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#a8c8c9;margin-bottom:14px;text-decoration:none}
+.crumb:hover{color:#fff}
+.page-head p{color:#cde3e3;font-size:18px;margin-bottom:0}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cat-btn{min-height:40px;padding:7px 16px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font:600 14px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.cat-btn:hover{box-shadow:inset 0 0 0 1.5px var(--sun)}
+.cat-btn[aria-pressed="true"]{background:var(--sun);color:var(--sun-ink);font-weight:700}
+.search-box{position:relative;flex:1 1 260px;max-width:340px}
+.search-box svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--soft);pointer-events:none}
+.search-box input{width:100%;min-height:42px;padding:8px 14px 8px 40px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px/1.3 "Plus Jakarta Sans",system-ui,sans-serif}
+
+/* featured card */
+.featured{background:var(--card);border-radius:22px;padding:clamp(22px,3.2vw,36px);margin-bottom:28px;display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:20px 32px;align-items:center;border:1px solid var(--line)}
+.featured .meta{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px;font-size:14px;color:var(--soft)}
+.badge-cat{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--em);color:#fff}
+.badge-hot{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--sun);color:var(--sun-ink)}
+.featured h2{margin-bottom:12px}
+.featured p{color:var(--soft);margin-bottom:18px}
+@media(max-width:780px){.featured{grid-template-columns:minmax(0,1fr)}}
+
+/* news grid */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.card{background:var(--card);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;border:1px solid var(--line)}
+.card .meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--soft);margin-bottom:10px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{color:var(--soft);font-size:15px;margin:0}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.read-btn{background:none;border:0;padding:0;font:700 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;color:light-dark(#143e42,#f58a34);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.read-btn:hover{text-decoration:underline}
+.empty{background:var(--card);border-radius:18px;padding:36px 24px;text-align:center;color:var(--soft)}
+
+/* article modal */
+dialog.reader{width:min(780px,calc(100vw - 24px));max-height:calc(100dvh - 32px);border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 28px 70px rgba(0,0,0,.4)}
+dialog.reader::backdrop{background:rgba(10,28,30,.72);backdrop-filter:blur(3px)}
+.reader-head{position:sticky;top:0;z-index:2;background:var(--bg);padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.reader-close{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.reader-close:hover{border-color:var(--sun)}
+.reader-body{padding:24px clamp(20px,4vw,36px) 32px;overflow-y:auto}
+.reader-body h2{font-size:clamp(24px,3.2vw,32px);margin:10px 0 14px}
+.reader-body h3{font-size:19px;margin:22px 0 10px;color:light-dark(#143e42,#f58a34)}
+.reader-body ul{margin:0 0 16px;padding-left:20px;display:grid;gap:8px}
+.reader-body li{color:var(--ink)}
+.source-box{background:var(--card);border-left:4px solid var(--sun);border-radius:12px;padding:14px 16px;margin:20px 0;font-size:14px;color:var(--soft)}
+.reader-cta{background:var(--em);color:#fff;border-radius:18px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:24px}
+.reader-cta p{margin:0;color:#cde3e3;font-size:15px}
+
+/* bottom cta strip */
+.cta-band{background:var(--em);color:#fff}
+.cta-band .wrap{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:center;justify-content:space-between}
+.cta-band p{color:#cde3e3;margin:0}
+
+/* footer */
+footer{background:#0c2a2d;color:#a8c8c9;padding:36px max(5vw,16px) 28px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center}
+footer .fl{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+footer .chip{background:#fff;border-radius:14px;padding:8px 10px;display:grid}
+footer .chip img{height:56px;width:auto}
+footer address{font-style:normal;max-width:40ch}
+footer .copy{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
+
+/* floating WA */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:20;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.fab svg{width:30px;height:30px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Jayakarta Halal Center, ke beranda">
+      <img src="img/jhc-logo.png" alt="" width="51" height="48">
+      <span>Jayakarta Halal Center</span>
+    </a>
+    <ul>
+      <li><a href="index.html#tentang">Tentang</a></li>
+      <li><a href="index.html#layanan">Layanan</a></li>
+      <li><a href="index.html#portofolio">Portofolio</a></li>
+      <li><a href="index.html#alur">Alur</a></li>
+      <li><a href="index.html#cek">Cek kesiapan</a></li>
+      <li><a class="active" href="berita.html" aria-current="page">Berita</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <a class="btn sun" href="index.html#cek">Konsultasi gratis</a>
+  </div>
+</nav>
+
+<header class="page-head band">
+  <div class="wrap">
+    <a class="crumb" href="index.html">&larr; Kembali ke Beranda</a>
+    <h1>Artikel &amp; Berita Halal</h1>
+    <p>Pembaruan regulasi sertifikasi halal BPJPH, kebijakan UMKM self declare, panduan SJPH, dan perkembangan industri halal terkini.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="controls">
+      <div class="cats" role="group" aria-label="Filter kategori berita" id="catFilters"></div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="searchInput" placeholder="Cari regulasi atau topik..." aria-label="Cari artikel atau berita">
+      </div>
+    </div>
+
+    <div id="featuredSlot"></div>
+    <div class="news-grid" id="newsGrid"></div>
+  </div>
+</main>
+
+<section class="band cta-band">
+  <div class="wrap">
+    <div>
+      <h2>Butuh penjelasan regulasi untuk produk Anda?</h2>
+      <p>Tim konsultan kami siap membantu memetakan jalur sertifikasi halal sesuai aturan terbaru BPJPH.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a class="btn sun wa-link" href="https://wa.me/6285117021977" target="_blank" rel="noopener">Chat WhatsApp</a>
+      <a class="btn ghost" href="index.html#cek">Cek kesiapan halal</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <span class="chip"><img src="img/jhc-logo.png" alt="Jayakarta Halal Center" width="59" height="56"></span>
+      <address>Jl. Assyafi'iyah No.247, RT.3/RW.5, Cilangkap, Cipayung, Jakarta Timur, DKI Jakarta 13870<br>
+        Kantor Operasional (LPH Hidayatullah), Ruko Anggrek 1, No. 09, Grand Depok City, Depok, Jawa Barat<br>
+        WhatsApp 0851-1702-1977 · jayakartahalalcenter@gmail.com</address>
+    </div>
+    <span class="copy">&copy; 2026 Jayakarta Halal Center · Solusi Halal Brand Handal, Cepat, Legal</span>
+  </div>
+</footer>
+
+<dialog class="reader" id="readerModal" aria-labelledby="readerTitle">
+  <div class="reader-head">
+    <span class="badge-cat" id="readerCat"></span>
+    <button class="reader-close" type="button" id="readerClose" aria-label="Tutup artikel">&times;</button>
+  </div>
+  <div class="reader-body">
+    <div class="meta" style="display:flex;flex-wrap:wrap;gap:10px 14px;font-size:14px;color:var(--soft)">
+      <span id="readerDate"></span>
+      <span>&middot;</span>
+      <span id="readerTime"></span>
+    </div>
+    <h2 id="readerTitle"></h2>
+    <div id="readerContent"></div>
+    <div class="source-box" id="readerSource"></div>
+    <div class="reader-cta">
+      <div>
+        <strong style="display:block;font-size:17px">Siap mengurus sertifikasi halal produk Anda?</strong>
+        <p>Konsultasikan kebutuhan dokumen dan jalur pengajuan bersama tim JHC.</p>
+      </div>
+      <a class="btn sun wa-link" href="https://wa.me/6285117021977" target="_blank" rel="noopener">Konsultasi Gratis</a>
+    </div>
+  </div>
+</dialog>
+
+<a class="fab wa-link" href="https://wa.me/6285117021977" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1.9.4 1.8 1 2.6 1 1.5 2.3 2.7 3.9 3.5.5.2.9.4 1.4.5.5.2 1.1.2 1.6.1.6-.1 1.2-.5 1.5-1 .2-.4.2-.8.1-1.1l-.6-.3z"/></svg>
+</a>
+
+<script type="module">
+import { BERITA } from './src/berita-data.js';
+
+const WA = '6285117021977';
+const waUrl = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+for (const a of document.querySelectorAll('.wa-link')) {
+  a.href = waUrl('Halo Jayakarta Halal Center, saya ingin konsultasi gratis tentang sertifikasi halal.');
+}
+
+const categories = ['Semua', ...new Set(BERITA.map(item => item.category))];
+let activeCat = 'Semua';
+let query = '';
+
+const catFilters = document.getElementById('catFilters');
+const searchInput = document.getElementById('searchInput');
+const featuredSlot = document.getElementById('featuredSlot');
+const newsGrid = document.getElementById('newsGrid');
+
+const modal = document.getElementById('readerModal');
+const readerClose = document.getElementById('readerClose');
+
+function renderCats() {
+  catFilters.innerHTML = categories
+    .map(c => `<button class="cat-btn" type="button" data-cat="${c}" aria-pressed="${c === activeCat}">${c}</button>`)
+    .join('');
+}
+
+function renderList() {
+  const q = query.trim().toLowerCase();
+  const filtered = BERITA.filter(item => {
+    const matchCat = activeCat === 'Semua' || item.category === activeCat;
+    const matchQuery = !q ||
+      item.title.toLowerCase().includes(q) ||
+      item.excerpt.toLowerCase().includes(q) ||
+      item.category.toLowerCase().includes(q) ||
+      item.source.toLowerCase().includes(q);
+    return matchCat && matchQuery;
+  });
+
+  const showFeatured = activeCat === 'Semua' && !q;
+  const featured = showFeatured ? filtered.find(i => i.featured) : null;
+  const rest = featured ? filtered.filter(i => i.slug !== featured.slug) : filtered;
+
+  if (featured) {
+    featuredSlot.innerHTML = `
+      <article class="featured">
+        <div>
+          <div class="meta">
+            <span class="badge-hot">Sorotan Regulasi</span>
+            <span class="badge-cat">${featured.category}</span>
+            <span>${featured.date}</span>
+            <span>&middot; ${featured.readTime}</span>
+          </div>
+          <h2>${featured.title}</h2>
+          <p>${featured.excerpt}</p>
+          <button class="btn sun" type="button" data-open="${featured.slug}">Baca artikel lengkap &rarr;</button>
+        </div>
+      </article>`;
+  } else {
+    featuredSlot.innerHTML = '';
+  }
+
+  if (!rest.length && !featured) {
+    newsGrid.innerHTML = `<div class="empty" style="grid-column:1/-1">Tidak ada artikel yang cocok dengan pencarian Anda. Coba kata kunci lain atau pilih kategori <strong>Semua</strong>.</div>`;
+    return;
+  }
+
+  newsGrid.innerHTML = rest.map(item => `
+    <article class="card">
+      <div>
+        <div class="meta">
+          <span class="badge-cat">${item.category}</span>
+          <span>${item.date}</span>
+        </div>
+        <h3>${item.title}</h3>
+        <p>${item.excerpt}</p>
+      </div>
+      <div class="card-foot">
+        <span style="color:var(--soft)">${item.readTime}</span>
+        <button class="read-btn" type="button" data-open="${item.slug}">Baca selengkapnya &rarr;</button>
+      </div>
+    </article>`).join('');
+}
+
+function openArticle(slug) {
+  const item = BERITA.find(b => b.slug === slug);
+  if (!item) return;
+
+  document.getElementById('readerCat').textContent = item.category;
+  document.getElementById('readerDate').textContent = item.date;
+  document.getElementById('readerTime').textContent = item.readTime;
+  document.getElementById('readerTitle').textContent = item.title;
+  document.getElementById('readerSource').innerHTML = `<strong>Rujukan:</strong> ${item.source}`;
+
+  const contentEl = document.getElementById('readerContent');
+  contentEl.innerHTML = item.body.map(block => {
+    if (typeof block === 'string') return `<p>${block}</p>`;
+    if (block.list) {
+      return `<h3>${block.heading}</h3><ul>${block.list.map(li => `<li>${li}</li>`).join('')}</ul>`;
+    }
+    return `<h3>${block.heading}</h3><p>${block.text}</p>`;
+  }).join('');
+
+  if (location.hash !== `#${slug}`) {
+    history.replaceState(null, '', `#${slug}`);
+  }
+  if (!modal.open) modal.showModal();
+  modal.querySelector('.reader-body').scrollTop = 0;
+}
+
+function closeArticle() {
+  if (modal.open) modal.close();
+  if (location.hash) {
+    history.replaceState(null, '', 'berita.html');
+  }
+}
+
+catFilters.addEventListener('click', e => {
+  const btn = e.target.closest('[data-cat]');
+  if (!btn) return;
+  activeCat = btn.dataset.cat;
+  renderCats();
+  renderList();
+});
+
+searchInput.addEventListener('input', e => {
+  query = e.target.value;
+  renderList();
+});
+
+document.addEventListener('click', e => {
+  const trigger = e.target.closest('[data-open]');
+  if (trigger) openArticle(trigger.dataset.open);
+});
+
+readerClose.addEventListener('click', closeArticle);
+modal.addEventListener('click', e => {
+  if (e.target === modal) closeArticle();
+});
+modal.addEventListener('cancel', e => {
+  e.preventDefault();
+  closeArticle();
+});
+
+renderCats();
+renderList();
+
+if (location.hash) {
+  const slug = location.hash.slice(1);
+  if (BERITA.some(b => b.slug === slug)) openArticle(slug);
+}
+</script>
+</body>
+</html>

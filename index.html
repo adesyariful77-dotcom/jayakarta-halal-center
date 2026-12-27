@@ -240,6 +240,18 @@ footer .chip img{height:56px;width:auto}
 footer address{font-style:normal;max-width:40ch}
 footer .copy{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
 
+/* news preview */
+.news-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.news-head p{color:var(--soft);font-size:18px;margin:0}
+.news-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:28px}
+.news-card{background:var(--card);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border:1px solid var(--line)}
+.news-meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--soft);margin-bottom:8px}
+.news-cat{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--em);color:#fff}
+.news-card h3{font-size:18px;margin-bottom:8px}
+.news-card p{color:var(--soft);font-size:15px;margin:0}
+.news-more{font-weight:700;font-size:15px;text-decoration:none;color:light-dark(#143e42,#f58a34);display:inline-flex;align-items:center;gap:6px}
+.news-more:hover{text-decoration:underline}
+
 /* floating WA */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:20;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .fab svg{width:30px;height:30px}
@@ -260,6 +272,7 @@ footer .copy{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-t
       <li><a href="#mitra">Mitra</a></li>
       <li><a href="#alur">Alur</a></li>
       <li><a href="#cek">Cek kesiapan</a></li>
+      <li><a href="berita.html">Berita</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <a class="btn sun" href="#cek">Konsultasi gratis</a>
@@ -482,6 +495,19 @@ footer .copy{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-t
   </div>
 </section>
 
+<section class="band" id="berita" aria-labelledby="berita-h">
+  <div class="wrap">
+    <div class="news-head">
+      <div>
+        <h2 id="berita-h">Artikel &amp; Berita Halal</h2>
+        <p>Pembaruan regulasi sertifikasi halal BPJPH dan informasi industri halal terkini.</p>
+      </div>
+      <a class="btn sun" href="berita.html">Lihat semua berita &rarr;</a>
+    </div>
+    <div class="news-cards" id="homeNews"></div>
+  </div>
+</section>
+
 <section class="band steps-band" id="faq">
   <div class="wrap faq">
     <h2>Pertanyaan yang sering diajukan</h2>
@@ -632,6 +658,24 @@ form.addEventListener('input', evaluate);
 form.addEventListener('change', evaluate);
 form.addEventListener('submit', e => e.preventDefault());
 evaluate();
+}
+</script>
+<script type="module">
+import { BERITA } from './src/berita-data.js';
+const slot = document.getElementById('homeNews');
+if (slot) {
+  slot.innerHTML = BERITA.slice(0, 3).map(item => `
+    <article class="news-card">
+      <div>
+        <div class="news-meta">
+          <span class="news-cat">${item.category}</span>
+          <span>${item.date}</span>
+        </div>
+        <h3>${item.title}</h3>
+        <p>${item.excerpt}</p>
+      </div>
+      <a class="news-more" href="berita.html#${item.slug}">Baca selengkapnya &rarr;</a>
+    </article>`).join('');
 }
 </script>
 </body>
