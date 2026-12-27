@@ -241,6 +241,11 @@
       "image": "img/mitra/m22.png"
     },
     {
+      "id": "m25",
+      "name": "RanNur Halal & Healthy Food",
+      "image": "img/mitra/m25.png"
+    },
+    {
       "id": "m23",
       "name": "Boga Warisan Abbadi",
       "image": "img/mitra/m23.png"
@@ -249,11 +254,6 @@
       "id": "m24",
       "name": "Seoul Cafe Korean Food",
       "image": "img/mitra/m24.png"
-    },
-    {
-      "id": "m25",
-      "name": "RanNur Halal & Healthy Food",
-      "image": "img/mitra/m25.png"
     },
     {
       "id": "m26",
