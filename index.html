@@ -821,7 +821,21 @@ evaluate();
 import { DEFAULT_CONTENT, loadSiteContent } from './src/site-content.js';
 
 let BERITA = DEFAULT_CONTENT.berita;
-let categories = ['Semua', ...new Set(BERITA.map(item => item.category))];
+function buildCategories(items) {
+  const cats = ['Semua'];
+  const seen = new Set(['semua']);
+  for (const item of items) {
+    const c = (item.category || '').trim();
+    if (c && !seen.has(c.toLowerCase())) {
+      seen.add(c.toLowerCase());
+      cats.push(c);
+    }
+  }
+  if (!seen.has('update')) cats.push('Update');
+  return cats;
+}
+
+let categories = buildCategories(BERITA);
 let activeCat = 'Semua';
 let query = '';
 
@@ -897,7 +911,7 @@ function renderCats() {
 function renderList() {
   const q = query.trim().toLowerCase();
   const filtered = BERITA.filter(item => {
-    const matchCat = activeCat === 'Semua' || item.category === activeCat;
+    const matchCat = activeCat === 'Semua' || (item.category || '').trim().toLowerCase() === activeCat.toLowerCase();
     const matchQuery = !q ||
       item.title.toLowerCase().includes(q) ||
       item.excerpt.toLowerCase().includes(q) ||
@@ -1060,7 +1074,7 @@ renderList();
 loadSiteContent().then(content => {
   if (Array.isArray(content.berita)) {
     BERITA = content.berita;
-    categories = ['Semua', ...new Set(BERITA.map(item => item.category))];
+    categories = buildCategories(BERITA);
     if (!categories.includes(activeCat)) activeCat = 'Semua';
     renderCats();
     renderList();
