@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#143e42"/>
+  <circle cx="650" cy="90" r="180" fill="#1d5559" opacity=".6"/>
+  <circle cx="140" cy="380" r="150" fill="#1d5559" opacity=".45"/>
+  <!-- Skincare / Cosmetic bottle -->
+  <rect x="170" y="155" width="92" height="165" rx="18" fill="#eef5f5"/>
+  <rect x="196" y="122" width="40" height="33" rx="6" fill="#f58a34"/>
+  <rect x="188" y="205" width="56" height="64" rx="8" fill="#1d5559" opacity=".18"/>
+  <circle cx="216" cy="237" r="14" fill="#f58a34"/>
+  <!-- Supplement / Medicine bottle -->
+  <rect x="295" y="185" width="84" height="135" rx="14" fill="#ffffff"/>
+  <rect x="313" y="160" width="48" height="25" rx="5" fill="#d6e4e4"/>
+  <path d="M337 228v28M323 242h28" stroke="#143e42" stroke-width="6" stroke-linecap="round"/>
+  <!-- Timeline cards -->
+  <rect x="430" y="110" width="230" height="62" rx="14" fill="#12373a" stroke="#1f4a4e" stroke-width="2"/>
+  <circle cx="464" cy="141" r="14" fill="#f58a34"/>
+  <text x="492" y="137" fill="#ffffff" font-family="system-ui,sans-serif" font-size="16" font-weight="700">17 Okt 2028</text>
+  <text x="492" y="157" fill="#a9c4c5" font-family="system-ui,sans-serif" font-size="13">Kosmetik &amp; Obat Alam</text>
+
+  <rect x="430" y="192" width="230" height="62" rx="14" fill="#12373a" stroke="#1f4a4e" stroke-width="2"/>
+  <circle cx="464" cy="223" r="14" fill="#f58a34" opacity=".85"/>
+  <text x="492" y="219" fill="#ffffff" font-family="system-ui,sans-serif" font-size="16" font-weight="700">17 Okt 2029</text>
+  <text x="492" y="239" fill="#a9c4c5" font-family="system-ui,sans-serif" font-size="13">Obat Bebas &amp; Terbatas</text>
+
+  <rect x="430" y="274" width="230" height="62" rx="14" fill="#12373a" stroke="#1f4a4e" stroke-width="2"/>
+  <circle cx="464" cy="305" r="14" fill="#f58a34" opacity=".7"/>
+  <text x="492" y="301" fill="#ffffff" font-family="system-ui,sans-serif" font-size="16" font-weight="700">17 Okt 2034</text>
+  <text x="492" y="321" fill="#a9c4c5" font-family="system-ui,sans-serif" font-size="13">Obat Keras &amp; Alkes C</text>
+</svg>

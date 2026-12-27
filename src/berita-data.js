@@ -7,6 +7,8 @@ export const BERITA = [
     isoDate: '2026-10-19',
     readTime: '4 menit baca',
     featured: true,
+    image: 'img/portfolio/p5.jpg',
+    imageAlt: 'Konsultan halal Indonesia berdiskusi dan menelaah dokumen regulasi bersama pelaku usaha',
     source: 'PP No. 40 Tahun 2026 (Perubahan atas PP No. 42 Tahun 2024)',
     excerpt:
       'Pemerintah menerbitkan PP Nomor 40 Tahun 2026 yang menyesuaikan tenggat kewajiban sertifikasi halal bagi UMK, produk luar negeri, kosmetik, obat bahan alam, dan barang gunaan tertentu menjadi 17 Oktober 2028.',
@@ -37,6 +39,8 @@ export const BERITA = [
     isoDate: '2026-02-12',
     readTime: '3 menit baca',
     featured: false,
+    image: 'img/portfolio/p8.jpg',
+    imageAlt: 'Pendamping halal bersama pengelola dapur dan pelaku usaha makanan Indonesia',
     source: 'BPJPH Kementerian Agama RI',
     excerpt:
       'Program Sertifikasi Halal Gratis (SEHATI) kembali hadir di tahun 2026 dengan kuota 1,35 juta sertifikat melalui skema pernyataan mandiri (self declare) bagi usaha mikro dan kecil.',
@@ -66,6 +70,8 @@ export const BERITA = [
     isoDate: '2025-11-20',
     readTime: '3 menit baca',
     featured: false,
+    image: 'img/portfolio/p9.jpg',
+    imageAlt: 'Tim pendamping halal bersama pengelola usaha kuliner di Indonesia',
     source: 'Keputusan Kepala BPJPH Nomor 146 Tahun 2025',
     excerpt:
       'Melalui petunjuk teknis terbaru, usaha kuliner berbentuk warung seperti warteg, warung nasi, dan warung ayam goreng kini diakomodasi dalam skema pernyataan mandiri.',
@@ -94,6 +100,8 @@ export const BERITA = [
     isoDate: '2026-10-28',
     readTime: '5 menit baca',
     featured: false,
+    image: 'img/berita/kosmetik-obat.svg',
+    imageAlt: 'Ilustrasi jadwal wajib halal untuk produk kosmetik, obat tradisional, dan alat kesehatan',
     source: 'PP No. 40 Tahun 2026 & UU No. 33 Tahun 2014',
     excerpt:
       'Simak rincian batas waktu kewajiban sertifikasi halal untuk sektor kosmetik, obat tradisional, suplemen, obat bebas, obat keras, hingga barang gunaan dan alat kesehatan.',
@@ -121,6 +129,8 @@ export const BERITA = [
     isoDate: '2026-08-14',
     readTime: '4 menit baca',
     featured: false,
+    image: 'img/portfolio/p6.jpg',
+    imageAlt: 'Tim pendamping dan penyelia halal berjas lab di area produksi Indonesia',
     source: 'Keputusan Kepala BPJPH tentang Kriteria SJPH',
     excerpt:
       'Sertifikat halal bukan sekadar dokumen sekali terbit. Pelaku usaha wajib menerapkan Sistem Jaminan Produk Halal (SJPH) dan menunjuk penyelia halal yang kompeten.',
@@ -150,6 +160,8 @@ export const BERITA = [
     isoDate: '2026-09-05',
     readTime: '3 menit baca',
     featured: false,
+    image: 'img/berita/sihalal-global.svg',
+    imageAlt: 'Ilustrasi sistem digital SIHALAL dan kerja sama saling pengakuan halal global (MRA)',
     source: 'BPJPH & Kementerian Koordinator Bidang Perekonomian',
     excerpt:
       'Integrasi digital SIHALAL dengan OSS mempermudah pendaftaran sertifikasi, sementara penguatan Mutual Recognition Agreement (MRA) memperluas pengakuan halal lintas negara.',

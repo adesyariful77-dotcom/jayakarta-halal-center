@@ -69,7 +69,8 @@ nav .btn{min-height:42px;padding:8px 18px;font-size:15px;white-space:nowrap}
 .search-box input{width:100%;min-height:42px;padding:8px 14px 8px 40px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px/1.3 "Plus Jakarta Sans",system-ui,sans-serif}
 
 /* featured card */
-.featured{background:var(--card);border-radius:22px;padding:clamp(22px,3.2vw,36px);margin-bottom:28px;display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:20px 32px;align-items:center;border:1px solid var(--line)}
+.featured{background:var(--card);border-radius:22px;padding:clamp(22px,3.2vw,36px);margin-bottom:28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.95fr);gap:22px 32px;align-items:center;border:1px solid var(--line)}
+.featured-img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 28%;border-radius:16px;display:block;background:var(--em)}
 .featured .meta{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px;font-size:14px;color:var(--soft)}
 .badge-cat{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--em);color:#fff}
 .badge-hot{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--sun);color:var(--sun-ink)}
@@ -79,7 +80,8 @@ nav .btn{min-height:42px;padding:8px 18px;font-size:15px;white-space:nowrap}
 
 /* news grid */
 .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
-.card{background:var(--card);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;border:1px solid var(--line)}
+.card{background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;border:1px solid var(--line)}
+.card-img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 28%;border-radius:12px;display:block;margin-bottom:14px;background:var(--em)}
 .card .meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--soft);margin-bottom:10px}
 .card h3{font-size:19px;margin-bottom:10px}
 .card p{color:var(--soft);font-size:15px;margin:0}
@@ -95,6 +97,7 @@ dialog.reader::backdrop{background:rgba(10,28,30,.72);backdrop-filter:blur(3px)}
 .reader-close{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .reader-close:hover{border-color:var(--sun)}
 .reader-body{padding:24px clamp(20px,4vw,36px) 32px;overflow-y:auto}
+.reader-img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 28%;border-radius:14px;display:block;margin:14px 0 18px;background:var(--em)}
 .reader-body h2{font-size:clamp(24px,3.2vw,32px);margin:10px 0 14px}
 .reader-body h3{font-size:19px;margin:22px 0 10px;color:light-dark(#143e42,#f58a34)}
 .reader-body ul{margin:0 0 16px;padding-left:20px;display:grid;gap:8px}
@@ -203,6 +206,7 @@ footer .copy{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-t
       <span id="readerTime"></span>
     </div>
     <h2 id="readerTitle"></h2>
+    <img class="reader-img" id="readerImg" src="" alt="" hidden>
     <div id="readerContent"></div>
     <div class="source-box" id="readerSource"></div>
     <div class="reader-cta">
@@ -276,6 +280,7 @@ function renderList() {
           <p>${featured.excerpt}</p>
           <button class="btn sun" type="button" data-open="${featured.slug}">Baca artikel lengkap &rarr;</button>
         </div>
+        ${featured.image ? `<img class="featured-img" src="${featured.image}" alt="${featured.imageAlt || featured.title}" loading="eager">` : ''}
       </article>`;
   } else {
     featuredSlot.innerHTML = '';
@@ -289,6 +294,7 @@ function renderList() {
   newsGrid.innerHTML = rest.map(item => `
     <article class="card">
       <div>
+        ${item.image ? `<img class="card-img" src="${item.image}" alt="${item.imageAlt || item.title}" loading="lazy">` : ''}
         <div class="meta">
           <span class="badge-cat">${item.category}</span>
           <span>${item.date}</span>
@@ -311,6 +317,14 @@ function openArticle(slug) {
   document.getElementById('readerDate').textContent = item.date;
   document.getElementById('readerTime').textContent = item.readTime;
   document.getElementById('readerTitle').textContent = item.title;
+  const readerImg = document.getElementById('readerImg');
+  if (item.image) {
+    readerImg.src = item.image;
+    readerImg.alt = item.imageAlt || item.title;
+    readerImg.hidden = false;
+  } else {
+    readerImg.hidden = true;
+  }
   document.getElementById('readerSource').innerHTML = `<strong>Rujukan:</strong> ${item.source}`;
 
   const contentEl = document.getElementById('readerContent');

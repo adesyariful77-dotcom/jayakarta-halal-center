@@ -244,7 +244,8 @@ footer .copy{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-t
 .news-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
 .news-head p{color:var(--soft);font-size:18px;margin:0}
 .news-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:28px}
-.news-card{background:var(--card);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border:1px solid var(--line)}
+.news-card{background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border:1px solid var(--line)}
+.news-img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 28%;border-radius:12px;display:block;margin-bottom:12px;background:var(--em)}
 .news-meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--soft);margin-bottom:8px}
 .news-cat{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--em);color:#fff}
 .news-card h3{font-size:18px;margin-bottom:8px}
@@ -667,6 +668,7 @@ if (slot) {
   slot.innerHTML = BERITA.slice(0, 3).map(item => `
     <article class="news-card">
       <div>
+        ${item.image ? `<img class="news-img" src="${item.image}" alt="${item.imageAlt || item.title}" loading="lazy">` : ''}
         <div class="news-meta">
           <span class="news-cat">${item.category}</span>
           <span>${item.date}</span>

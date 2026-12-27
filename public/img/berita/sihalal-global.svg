@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#123d40"/>
+  <circle cx="620" cy="225" r="170" fill="#1d5559" opacity=".5"/>
+  <!-- Laptop / SIHALAL interface -->
+  <rect x="130" y="105" width="330" height="215" rx="16" fill="#eef5f5"/>
+  <rect x="148" y="125" width="294" height="175" rx="8" fill="#ffffff"/>
+  <rect x="166" y="146" width="110" height="16" rx="8" fill="#143e42"/>
+  <rect x="166" y="178" width="258" height="12" rx="6" fill="#d6e4e4"/>
+  <rect x="166" y="202" width="210" height="12" rx="6" fill="#d6e4e4"/>
+  <rect x="166" y="234" width="126" height="42" rx="10" fill="#f58a34"/>
+  <path d="M214 255l8 8 16-16" stroke="#2a1200" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="102" y="322" width="386" height="18" rx="9" fill="#d6e4e4"/>
+  <!-- Globe / MRA connection -->
+  <circle cx="590" cy="215" r="88" stroke="#f58a34" stroke-width="4" fill="#143e42"/>
+  <ellipse cx="590" cy="215" rx="40" ry="88" stroke="#a9c4c5" stroke-width="2.5"/>
+  <path d="M502 215h176M515 170h150M515 260h150" stroke="#a9c4c5" stroke-width="2.5"/>
+  <circle cx="590" cy="215" r="10" fill="#f58a34"/>
+  <!-- Connection line -->
+  <path d="M442 215h60" stroke="#f58a34" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+</svg>
