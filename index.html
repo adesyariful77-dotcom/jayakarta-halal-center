@@ -748,11 +748,20 @@ evaluate();
 </dialog>
 
 <script type="module">
-import { BERITA } from './src/berita-data.js';
+import { DEFAULT_CONTENT, loadSiteContent } from './src/site-content.js';
 
-const categories = ['Semua', ...new Set(BERITA.map(item => item.category))];
+let BERITA = DEFAULT_CONTENT.berita;
+let categories = ['Semua', ...new Set(BERITA.map(item => item.category))];
 let activeCat = 'Semua';
 let query = '';
+
+function renderMitra(list) {
+  const track = document.getElementById('mtrack');
+  if (!track || !Array.isArray(list) || !list.length) return;
+  const mset = hidden => `<div class="mset" style="display:flex;gap:16px"${hidden ? ' aria-hidden="true"' : ''}>` +
+    list.map(m => `<div class="logo-card"><img src="${m.image}" alt="${hidden ? '' : 'Logo ' + m.name}" decoding="async" title="${m.name}"></div>`).join('') + '</div>';
+  track.innerHTML = mset(false) + mset(true);
+}
 
 const catFilters = document.getElementById('catFilters');
 const searchInput = document.getElementById('newsSearch');
@@ -977,6 +986,23 @@ modal.addEventListener('cancel', e => {
 
 renderCats();
 renderList();
+
+loadSiteContent().then(content => {
+  if (Array.isArray(content.berita)) {
+    BERITA = content.berita;
+    categories = ['Semua', ...new Set(BERITA.map(item => item.category))];
+    if (!categories.includes(activeCat)) activeCat = 'Semua';
+    renderCats();
+    renderList();
+  }
+  if (Array.isArray(content.mitra)) {
+    renderMitra(content.mitra);
+  }
+  if (location.hash) {
+    const slug = location.hash.slice(1);
+    if (BERITA.some(b => b.slug === slug)) openArticle(slug);
+  }
+});
 
 if (location.hash) {
   const slug = location.hash.slice(1);

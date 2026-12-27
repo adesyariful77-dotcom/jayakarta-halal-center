@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel — Jayakarta Halal Center</title>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f8f8;--surface:#ffffff;--ink:#102f31;--soft:#4a6466;
+  --em:#143e42;--em2:#1d5559;--sun:#f58a34;--sun-ink:#2a1200;
+  --card:#eef5f5;--line:#d6e4e4;--danger:#b42318;--danger-bg:#fef3f2;
+  --ok:#067647;--ok-bg:#ecfdf3;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+button,input,textarea,select{font-family:inherit;font-size:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+img{max-width:100%}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:10px;font-weight:700;font-size:14px;border:0;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn-sun{background:var(--sun);color:var(--sun-ink)}
+.btn-sun:hover{background:#ff9d4d}
+.btn-em{background:var(--em);color:#fff}
+.btn-em:hover{background:var(--em2)}
+.btn-outline{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn-outline:hover{border-color:var(--sun)}
+.btn-danger{background:var(--danger-bg);color:var(--danger);border:1px solid #fecdca}
+.btn-danger:hover{background:#fee4e2}
+.btn-sm{min-height:34px;padding:5px 11px;font-size:13px;border-radius:8px}
+
+/* Login */
+.login-wrap{min-height:100dvh;display:grid;place-items:center;padding:20px;background:var(--em)}
+.login-card{width:min(420px,100%);background:var(--surface);border-radius:20px;padding:32px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.login-brand img{height:44px;width:auto}
+.login-brand h1{font-size:18px;margin:0;line-height:1.2}
+.login-card p{color:var(--soft);margin:0 0 18px;font-size:14px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:700;font-size:13px}
+.field input,.field textarea,.field select{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.field textarea{min-height:130px;resize:vertical;line-height:1.5}
+.err-msg{color:var(--danger);font-size:13px;font-weight:600;margin:8px 0 0}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:10;background:var(--em);color:#fff;padding:12px max(4vw,16px);box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.topbar .wrap{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.brand img{height:38px;width:auto;background:#fff;border-radius:8px;padding:3px}
+.top-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill-status{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff}
+
+/* Main */
+.main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+.notice{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:14px;padding:14px 18px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.notice p{margin:0;font-size:14px;color:var(--soft);max-width:75ch}
+.notice strong{color:var(--ink)}
+
+.tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:2px solid var(--line);padding-bottom:12px;flex-wrap:wrap}
+.tab-btn{min-height:42px;padding:8px 18px;border-radius:10px;border:0;background:transparent;color:var(--soft);font-weight:700;cursor:pointer}
+.tab-btn[aria-selected="true"]{background:var(--em);color:#fff}
+
+.panel-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.panel-head h2{margin:0;font-size:22px}
+
+/* Berita list */
+.item-list{display:grid;gap:12px}
+.item-row{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:16px;align-items:center}
+.item-thumb{width:130px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--card)}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px;color:var(--soft);margin-bottom:4px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12px;background:var(--card);color:var(--em)}
+.badge-hot{background:var(--sun);color:var(--sun-ink)}
+.item-title{margin:0 0 4px;font-size:16px;font-weight:700}
+.item-excerpt{margin:0;font-size:13px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+@media(max-width:760px){.item-row{grid-template-columns:minmax(0,1fr)}.item-thumb{width:100%;max-width:240px}.item-actions{justify-content:flex-start}}
+
+/* Mitra grid */
+.mitra-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.mitra-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.mitra-logo-box{height:92px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;padding:10px}
+.mitra-logo-box img{max-height:70px;max-width:100%;object-fit:contain}
+.mitra-name{font-weight:700;font-size:14px;margin:0}
+.mitra-path{font-size:12px;color:var(--soft);word-break:break-all;margin:2px 0 0}
+
+/* Modal */
+dialog.editor{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 32px);border:0;border-radius:20px;padding:0;background:var(--surface);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+dialog.editor::backdrop{background:rgba(10,28,30,.65);backdrop-filter:blur(2px)}
+.ed-head{position:sticky;top:0;background:var(--surface);padding:16px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.ed-head h3{margin:0;font-size:18px}
+.ed-body{padding:20px 22px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two-col{grid-template-columns:1fr}}
+.img-input-row{display:flex;gap:8px;align-items:center}
+.img-input-row input[type=text]{flex:1}
+.preview-box{margin-top:8px;border:1px dashed var(--line);border-radius:10px;padding:8px;display:flex;align-items:center;gap:12px;background:var(--bg)}
+.preview-box img{height:56px;width:96px;object-fit:cover;border-radius:6px}
+.ed-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+
+.toast{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--em);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.25);display:none}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login-wrap">
+  <form class="login-card" id="loginForm">
+    <div class="login-brand">
+      <img src="/img/jhc-logo.png" alt="JHC">
+      <h1>Admin Panel<br><span style="font-size:13px;font-weight:600;color:var(--soft)">Jayakarta Halal Center</span></h1>
+    </div>
+    <p>Masuk untuk mengelola artikel/berita regulasi halal dan daftar slide logo mitra pada website.</p>
+    <div class="field">
+      <label for="adminPass">Kata Sandi Admin</label>
+      <input type="password" id="adminPass" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+    </div>
+    <button class="btn btn-sun" style="width:100%" type="submit">Masuk ke Dashboard</button>
+    <p class="err-msg" id="loginErr" hidden></p>
+    <p style="margin:14px 0 0;font-size:12px;color:var(--soft)">Kata sandi default: <code>jhc2026</code></p>
+  </form>
+</div>
+
+<div id="appView" hidden>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <img src="/img/jhc-logo.png" alt="JHC">
+        <span>Admin Panel JHC</span>
+        <span class="pill-status" id="sourcePill">Memuat...</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-outline btn-sm" href="/" target="_blank" rel="noopener">Lihat Website &nearr;</a>
+        <button class="btn btn-sun btn-sm" type="button" id="btnExport">Export JSON</button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer">
+          Import JSON
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </label>
+        <button class="btn btn-outline btn-sm" type="button" id="btnReset">Reset Default</button>
+        <button class="btn btn-outline btn-sm" type="button" id="btnLogout">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="notice">
+      <p><strong>Cara Kerja Penyimpanan:</strong> Setiap perubahan otomatis tersimpan sebagai <strong>Preview Lokal</strong> di browser ini (langsung terlihat saat Anda membuka halaman utama). Untuk menerbitkan perubahan ke semua pengunjung di server hosting <code>jhc.co.id</code>, klik <strong>Export JSON</strong> lalu unggah file <code>site-content.json</code> ke folder <code>data/</code> di server.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" type="button" role="tab" id="tabBeritaBtn" aria-selected="true">Berita &amp; Artikel (<span id="countBerita">0</span>)</button>
+      <button class="tab-btn" type="button" role="tab" id="tabMitraBtn" aria-selected="false">Slide Logo Mitra (<span id="countMitra">0</span>)</button>
+    </div>
+
+    <!-- Tab Berita -->
+    <section id="panelBerita">
+      <div class="panel-head">
+        <h2>Kelola Berita &amp; Artikel</h2>
+        <button class="btn btn-em" type="button" id="btnAddBerita">+ Tambah Berita</button>
+      </div>
+      <div class="item-list" id="beritaList"></div>
+    </section>
+
+    <!-- Tab Mitra -->
+    <section id="panelMitra" hidden>
+      <div class="panel-head">
+        <h2>Kelola Slide Logo Mitra</h2>
+        <button class="btn btn-em" type="button" id="btnAddMitra">+ Tambah Logo Mitra</button>
+      </div>
+      <div class="mitra-grid" id="mitraList"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal Editor Berita -->
+<dialog class="editor" id="beritaModal" aria-labelledby="bModalTitle">
+  <div class="ed-head">
+    <h3 id="bModalTitle">Tambah Berita</h3>
+    <button class="btn btn-outline btn-sm" type="button" id="bModalClose">&times;</button>
+  </div>
+  <form class="ed-body" id="beritaForm">
+    <input type="hidden" id="bIndex">
+    <div class="field">
+      <label for="bTitle">Judul Artikel / Berita</label>
+      <input type="text" id="bTitle" required placeholder="Contoh: Update Regulasi BPJPH Terbaru">
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label for="bCategory">Kategori</label>
+        <input type="text" id="bCategory" list="catSuggestions" required placeholder="Regulasi">
+        <datalist id="catSuggestions">
+          <option value="Regulasi">
+          <option value="UMKM & Self Declare">
+          <option value="Edukasi Halal">
+          <option value="Industri & Global">
+        </datalist>
+      </div>
+      <div class="field">
+        <label for="bDate">Tanggal Publikasi</label>
+        <input type="text" id="bDate" required placeholder="mis. 27 Desember 2026">
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label for="bReadTime">Estimasi Waktu Baca</label>
+        <input type="text" id="bReadTime" value="3 menit baca" required>
+      </div>
+      <div class="field">
+        <label for="bSource">Sumber / Rujukan</label>
+        <input type="text" id="bSource" required placeholder="mis. BPJPH Kementerian Agama RI">
+      </div>
+    </div>
+    <div class="field">
+      <label for="bImage">Foto / Ilustrasi (Path URL atau Upload Gambar)</label>
+      <div class="img-input-row">
+        <input type="text" id="bImage" placeholder="img/portfolio/p5.jpg atau upload file">
+        <label class="btn btn-outline btn-sm" style="cursor:pointer">
+          Upload
+          <input type="file" id="bImageFile" accept="image/*" hidden>
+        </label>
+      </div>
+      <div class="preview-box" id="bImgPreview" hidden>
+        <img id="bImgEl" src="" alt="Preview">
+        <span style="font-size:12px;color:var(--soft)">Pratinjau gambar artikel</span>
+      </div>
+    </div>
+    <div class="field">
+      <label for="bImageAlt">Deskripsi Singkat Gambar (Alt Text)</label>
+      <input type="text" id="bImageAlt" placeholder="Keterangan gambar untuk aksesibilitas">
+    </div>
+    <div class="field">
+      <label for="bExcerpt">Ringkasan Singkat (Tampil di Kartu)</label>
+      <textarea id="bExcerpt" style="min-height:76px" required placeholder="Ringkasan 1-2 kalimat..."></textarea>
+    </div>
+    <div class="field">
+      <label for="bBody">Isi Lengkap Artikel <span style="font-weight:500;color:var(--soft)">(Gunakan <code>## Judul Bagian</code> untuk subjudul, dan awali baris dengan <code>- </code> untuk daftar poin)</span></label>
+      <textarea id="bBody" style="min-height:170px" required placeholder="Tulis paragraf artikel di sini..."></textarea>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer">
+      <input type="checkbox" id="bFeatured">
+      Jadikan Sorotan Utama (Featured)
+    </label>
+    <div class="ed-foot">
+      <button class="btn btn-outline" type="button" id="bCancel">Batal</button>
+      <button class="btn btn-sun" type="submit">Simpan Artikel</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal Editor Mitra -->
+<dialog class="editor" id="mitraModal" aria-labelledby="mModalTitle">
+  <div class="ed-head">
+    <h3 id="mModalTitle">Tambah Logo Mitra</h3>
+    <button class="btn btn-outline btn-sm" type="button" id="mModalClose">&times;</button>
+  </div>
+  <form class="ed-body" id="mitraForm">
+    <input type="hidden" id="mIndex">
+    <div class="field">
+      <label for="mName">Nama Mitra</label>
+      <input type="text" id="mName" required placeholder="Contoh: PT Halal Nusantara">
+    </div>
+    <div class="field">
+      <label for="mImage">Logo Mitra (Path URL atau Upload File PNG/JPG/SVG)</label>
+      <div class="img-input-row">
+        <input type="text" id="mImage" required placeholder="img/mitra/m30.png atau upload logo">
+        <label class="btn btn-outline btn-sm" style="cursor:pointer">
+          Upload
+          <input type="file" id="mImageFile" accept="image/*" hidden>
+        </label>
+      </div>
+      <div class="preview-box" id="mImgPreview" hidden>
+        <img id="mImgEl" src="" alt="Preview logo" style="object-fit:contain;background:#fff">
+        <span style="font-size:12px;color:var(--soft)">Pratinjau logo mitra</span>
+      </div>
+    </div>
+    <div class="ed-foot">
+      <button class="btn btn-outline" type="button" id="mCancel">Batal</button>
+      <button class="btn btn-sun" type="submit">Simpan Mitra</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import {
+  DEFAULT_CONTENT,
+  loadSiteContent,
+  saveLocalContent,
+  clearLocalContent,
+  getLocalContent
+} from '../src/site-content.js';
+
+const ADMIN_PASS = 'jhc2026';
+const AUTH_KEY = 'jhc_admin_auth';
+
+const loginView = document.getElementById('loginView');
+const appView = document.getElementById('appView');
+const loginForm = document.getElementById('loginForm');
+const loginErr = document.getElementById('loginErr');
+const toastEl = document.getElementById('toast');
+
+let content = structuredClone(DEFAULT_CONTENT);
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2800);
+}
+
+function resolveImgSrc(src) {
+  if (!src) return '';
+  if (src.startsWith('data:') || src.startsWith('http') || src.startsWith('/')) return src;
+  return '/' + src;
+}
+
+function slugify(text) {
+  return text.toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .slice(0, 64) || 'artikel-' + Date.now();
+}
+
+function bodyToText(body = []) {
+  return body.map(block => {
+    if (typeof block === 'string') return block;
+    if (block.list) return `## ${block.heading}\n` + block.list.map(li => `- ${li}`).join('\n');
+    return `## ${block.heading}\n${block.text || ''}`;
+  }).join('\n\n');
+}
+
+function textToBody(raw) {
+  const chunks = raw.split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
+  return chunks.map(chunk => {
+    const lines = chunk.split('\n').map(l => l.trim()).filter(Boolean);
+    if (lines[0]?.startsWith('## ')) {
+      const heading = lines[0].slice(3).trim();
+      const rest = lines.slice(1);
+      if (rest.some(l => l.startsWith('- '))) {
+        return { heading, list: rest.map(l => l.replace(/^-\s*/, '').trim()).filter(Boolean) };
+      }
+      return { heading, text: rest.join(' ') };
+    }
+    if (lines.every(l => l.startsWith('- '))) {
+      return { heading: 'Poin Penting', list: lines.map(l => l.replace(/^-\s*/, '').trim()) };
+    }
+    return lines.join(' ');
+  });
+}
+
+function fileToDataUrl(file, maxWidth = 1000) {
+  return new Promise((resolve, reject) => {
+    if (file.type === 'image/svg+xml') {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        resolve(canvas.toDataURL(mime, 0.84));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function updateSourcePill() {
+  const pill = document.getElementById('sourcePill');
+  pill.textContent = getLocalContent() ? 'Preview Lokal Aktif' : 'Data Server / Default';
+}
+
+function persist(message = 'Perubahan disimpan ke Preview Lokal') {
+  saveLocalContent({ berita: content.berita, mitra: content.mitra });
+  updateSourcePill();
+  renderAll();
+  showToast(message);
+}
+
+function renderAll() {
+  document.getElementById('countBerita').textContent = content.berita.length;
+  document.getElementById('countMitra').textContent = content.mitra.length;
+
+  const beritaList = document.getElementById('beritaList');
+  beritaList.innerHTML = content.berita.map((b, i) => `
+    <article class="item-row">
+      <img class="item-thumb" src="${resolveImgSrc(b.image) || '/img/portfolio/p5.jpg'}" alt="">
+      <div>
+        <div class="item-meta">
+          ${b.featured ? '<span class="badge badge-hot">Sorotan</span>' : ''}
+          <span class="badge">${b.category}</span>
+          <span>${b.date}</span>
+          <span>&middot; ${b.readTime}</span>
+        </div>
+        <h3 class="item-title">${b.title}</h3>
+        <p class="item-excerpt">${b.excerpt}</p>
+      </div>
+      <div class="item-actions">
+        <button class="btn btn-outline btn-sm" type="button" data-b-up="${i}" ${i === 0 ? 'disabled' : ''}>&uarr;</button>
+        <button class="btn btn-outline btn-sm" type="button" data-b-down="${i}" ${i === content.berita.length - 1 ? 'disabled' : ''}>&darr;</button>
+        <button class="btn btn-outline btn-sm" type="button" data-b-edit="${i}">Edit</button>
+        <button class="btn btn-danger btn-sm" type="button" data-b-del="${i}">Hapus</button>
+      </div>
+    </article>
+  `).join('');
+
+  const mitraList = document.getElementById('mitraList');
+  mitraList.innerHTML = content.mitra.map((m, i) => `
+    <article class="mitra-card">
+      <div class="mitra-logo-box">
+        <img src="${resolveImgSrc(m.image)}" alt="${m.name}">
+      </div>
+      <div>
+        <p class="mitra-name">${m.name}</p>
+        <p class="mitra-path">${m.image.startsWith('data:') ? 'Gambar tersemat (Data URL)' : m.image}</p>
+      </div>
+      <div class="item-actions" style="justify-content:space-between">
+        <div style="display:flex;gap:4px">
+          <button class="btn btn-outline btn-sm" type="button" data-m-up="${i}" ${i === 0 ? 'disabled' : ''}>&larr;</button>
+          <button class="btn btn-outline btn-sm" type="button" data-m-down="${i}" ${i === content.mitra.length - 1 ? 'disabled' : ''}>&rarr;</button>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-outline btn-sm" type="button" data-m-edit="${i}">Edit</button>
+          <button class="btn btn-danger btn-sm" type="button" data-m-del="${i}">Hapus</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+// Auth
+async function initApp() {
+  loginView.hidden = true;
+  appView.hidden = false;
+  const loaded = await loadSiteContent();
+  content = { berita: loaded.berita, mitra: loaded.mitra };
+  updateSourcePill();
+  renderAll();
+}
+
+if (sessionStorage.getItem(AUTH_KEY) === '1') {
+  initApp();
+}
+
+loginForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const pass = document.getElementById('adminPass').value;
+  if (pass === ADMIN_PASS) {
+    sessionStorage.setItem(AUTH_KEY, '1');
+    loginErr.hidden = true;
+    initApp();
+  } else {
+    loginErr.textContent = 'Kata sandi salah. Silakan coba lagi.';
+    loginErr.hidden = false;
+  }
+});
+
+document.getElementById('btnLogout').addEventListener('click', () => {
+  sessionStorage.removeItem(AUTH_KEY);
+  appView.hidden = true;
+  loginView.hidden = false;
+  document.getElementById('adminPass').value = '';
+});
+
+// Tabs
+const tabBeritaBtn = document.getElementById('tabBeritaBtn');
+const tabMitraBtn = document.getElementById('tabMitraBtn');
+const panelBerita = document.getElementById('panelBerita');
+const panelMitra = document.getElementById('panelMitra');
+
+tabBeritaBtn.addEventListener('click', () => {
+  tabBeritaBtn.setAttribute('aria-selected', 'true');
+  tabMitraBtn.setAttribute('aria-selected', 'false');
+  panelBerita.hidden = false;
+  panelMitra.hidden = true;
+});
+
+tabMitraBtn.addEventListener('click', () => {
+  tabBeritaBtn.setAttribute('aria-selected', 'false');
+  tabMitraBtn.setAttribute('aria-selected', 'true');
+  panelBerita.hidden = true;
+  panelMitra.hidden = false;
+});
+
+// Berita Editor
+const bModal = document.getElementById('beritaModal');
+const bForm = document.getElementById('beritaForm');
+const bImgInput = document.getElementById('bImage');
+const bImgPreview = document.getElementById('bImgPreview');
+const bImgEl = document.getElementById('bImgEl');
+
+function syncBeritaPreview() {
+  const val = bImgInput.value.trim();
+  if (val) {
+    bImgEl.src = resolveImgSrc(val);
+    bImgPreview.hidden = false;
+  } else {
+    bImgPreview.hidden = true;
+  }
+}
+
+bImgInput.addEventListener('input', syncBeritaPreview);
+document.getElementById('bImageFile').addEventListener('change', async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  bImgInput.value = await fileToDataUrl(file, 960);
+  syncBeritaPreview();
+});
+
+function openBeritaModal(idx = -1) {
+  document.getElementById('bIndex').value = idx;
+  document.getElementById('bModalTitle').textContent = idx >= 0 ? 'Edit Berita' : 'Tambah Berita Baru';
+  if (idx >= 0) {
+    const b = content.berita[idx];
+    document.getElementById('bTitle').value = b.title;
+    document.getElementById('bCategory').value = b.category;
+    document.getElementById('bDate').value = b.date;
+    document.getElementById('bReadTime').value = b.readTime;
+    document.getElementById('bSource').value = b.source;
+    document.getElementById('bImage').value = b.image || '';
+    document.getElementById('bImageAlt').value = b.imageAlt || '';
+    document.getElementById('bExcerpt').value = b.excerpt;
+    document.getElementById('bBody').value = bodyToText(b.body);
+    document.getElementById('bFeatured').checked = !!b.featured;
+  } else {
+    bForm.reset();
+    document.getElementById('bReadTime').value = '3 menit baca';
+    document.getElementById('bDate').value = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  syncBeritaPreview();
+  bModal.showModal();
+}
+
+document.getElementById('btnAddBerita').addEventListener('click', () => openBeritaModal(-1));
+document.getElementById('bModalClose').addEventListener('click', () => bModal.close());
+document.getElementById('bCancel').addEventListener('click', () => bModal.close());
+
+bForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const idx = Number(document.getElementById('bIndex').value);
+  const title = document.getElementById('bTitle').value.trim();
+  const featured = document.getElementById('bFeatured').checked;
+
+  if (featured) {
+    content.berita.forEach(item => { item.featured = false; });
+  }
+
+  const entry = {
+    slug: idx >= 0 ? content.berita[idx].slug : slugify(title),
+    title,
+    category: document.getElementById('bCategory').value.trim(),
+    date: document.getElementById('bDate').value.trim(),
+    isoDate: new Date().toISOString().slice(0, 10),
+    readTime: document.getElementById('bReadTime').value.trim(),
+    featured,
+    image: document.getElementById('bImage').value.trim(),
+    imageAlt: document.getElementById('bImageAlt').value.trim() || title,
+    source: document.getElementById('bSource').value.trim(),
+    excerpt: document.getElementById('bExcerpt').value.trim(),
+    body: textToBody(document.getElementById('bBody').value)
+  };
+
+  if (idx >= 0) content.berita[idx] = entry;
+  else content.berita.unshift(entry);
+
+  bModal.close();
+  persist(idx >= 0 ? 'Artikel diperbarui' : 'Artikel ditambahkan');
+});
+
+// Mitra Editor
+const mModal = document.getElementById('mitraModal');
+const mForm = document.getElementById('mitraForm');
+const mImgInput = document.getElementById('mImage');
+const mImgPreview = document.getElementById('mImgPreview');
+const mImgEl = document.getElementById('mImgEl');
+
+function syncMitraPreview() {
+  const val = mImgInput.value.trim();
+  if (val) {
+    mImgEl.src = resolveImgSrc(val);
+    mImgPreview.hidden = false;
+  } else {
+    mImgPreview.hidden = true;
+  }
+}
+
+mImgInput.addEventListener('input', syncMitraPreview);
+document.getElementById('mImageFile').addEventListener('change', async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  mImgInput.value = await fileToDataUrl(file, 420);
+  syncMitraPreview();
+});
+
+function openMitraModal(idx = -1) {
+  document.getElementById('mIndex').value = idx;
+  document.getElementById('mModalTitle').textContent = idx >= 0 ? 'Edit Logo Mitra' : 'Tambah Logo Mitra';
+  if (idx >= 0) {
+    const m = content.mitra[idx];
+    document.getElementById('mName').value = m.name;
+    document.getElementById('mImage').value = m.image;
+  } else {
+    mForm.reset();
+  }
+  syncMitraPreview();
+  mModal.showModal();
+}
+
+document.getElementById('btnAddMitra').addEventListener('click', () => openMitraModal(-1));
+document.getElementById('mModalClose').addEventListener('click', () => mModal.close());
+document.getElementById('mCancel').addEventListener('click', () => mModal.close());
+
+mForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const idx = Number(document.getElementById('mIndex').value);
+  const name = document.getElementById('mName').value.trim();
+  const image = document.getElementById('mImage').value.trim();
+  const entry = {
+    id: idx >= 0 ? content.mitra[idx].id : 'mitra-' + Date.now(),
+    name,
+    image
+  };
+  if (idx >= 0) content.mitra[idx] = entry;
+  else content.mitra.push(entry);
+
+  mModal.close();
+  persist(idx >= 0 ? 'Logo mitra diperbarui' : 'Logo mitra ditambahkan');
+});
+
+// List actions
+document.addEventListener('click', e => {
+  const bEdit = e.target.closest('[data-b-edit]');
+  if (bEdit) return openBeritaModal(Number(bEdit.dataset.bEdit));
+
+  const bDel = e.target.closest('[data-b-del]');
+  if (bDel) {
+    const i = Number(bDel.dataset.bDel);
+    if (confirm(`Hapus artikel "${content.berita[i].title}"?`)) {
+      content.berita.splice(i, 1);
+      persist('Artikel dihapus');
+    }
+    return;
+  }
+
+  const bUp = e.target.closest('[data-b-up]');
+  if (bUp) {
+    const i = Number(bUp.dataset.bUp);
+    if (i > 0) {
+      [content.berita[i - 1], content.berita[i]] = [content.berita[i], content.berita[i - 1]];
+      persist('Urutan artikel diperbarui');
+    }
+    return;
+  }
+
+  const bDown = e.target.closest('[data-b-down]');
+  if (bDown) {
+    const i = Number(bDown.dataset.bDown);
+    if (i < content.berita.length - 1) {
+      [content.berita[i + 1], content.berita[i]] = [content.berita[i], content.berita[i + 1]];
+      persist('Urutan artikel diperbarui');
+    }
+    return;
+  }
+
+  const mEdit = e.target.closest('[data-m-edit]');
+  if (mEdit) return openMitraModal(Number(mEdit.dataset.mEdit));
+
+  const mDel = e.target.closest('[data-m-del]');
+  if (mDel) {
+    const i = Number(mDel.dataset.mDel);
+    if (confirm(`Hapus mitra "${content.mitra[i].name}"?`)) {
+      content.mitra.splice(i, 1);
+      persist('Logo mitra dihapus');
+    }
+    return;
+  }
+
+  const mUp = e.target.closest('[data-m-up]');
+  if (mUp) {
+    const i = Number(mUp.dataset.mUp);
+    if (i > 0) {
+      [content.mitra[i - 1], content.mitra[i]] = [content.mitra[i], content.mitra[i - 1]];
+      persist('Urutan mitra diperbarui');
+    }
+    return;
+  }
+
+  const mDown = e.target.closest('[data-m-down]');
+  if (mDown) {
+    const i = Number(mDown.dataset.mDown);
+    if (i < content.mitra.length - 1) {
+      [content.mitra[i + 1], content.mitra[i]] = [content.mitra[i], content.mitra[i + 1]];
+      persist('Urutan mitra diperbarui');
+    }
+  }
+});
+
+// Export / Import / Reset
+document.getElementById('btnExport').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({ berita: content.berita, mitra: content.mitra }, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'site-content.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('File site-content.json berhasil diunduh');
+});
+
+document.getElementById('importFile').addEventListener('change', async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    if (!Array.isArray(parsed?.berita) || !Array.isArray(parsed?.mitra)) {
+      throw new Error('Format JSON tidak sesuai');
+    }
+    content = { berita: parsed.berita, mitra: parsed.mitra };
+    persist('Data JSON berhasil diimpor');
+  } catch {
+    alert('Gagal membaca file JSON. Pastikan formatnya valid.');
+  }
+  e.target.value = '';
+});
+
+document.getElementById('btnReset').addEventListener('click', async () => {
+  if (!confirm('Kembalikan data berita dan mitra ke versi default/server?')) return;
+  clearLocalContent();
+  const loaded = await loadSiteContent();
+  content = { berita: loaded.berita, mitra: loaded.mitra };
+  updateSourcePill();
+  renderAll();
+  showToast('Data dikembalikan ke default');
+});
+</script>
+</body>
+</html>
