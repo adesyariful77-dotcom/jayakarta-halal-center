@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jayakarta Halal Center</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b2427);--ink:light-dark(#102f31,#ecf4f4);--soft:light-dark(#4a6466,#a9c4c5);
+--em:#143e42;--em2:#1d5559;--sun:#f58a34;--sun-ink:#2a1200;--card:light-dark(#eef5f5,#12373a);--line:light-dark(#d6e4e4,#1f4a4e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:16px;line-height:1.2;font-family:inherit;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.sun{background:var(--sun);color:var(--sun-ink)}
+.sun:hover{background:#ff9d4d}
+.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:#fff;color:#143e42;padding-inline:max(5vw,16px);box-shadow:0 1px 0 rgba(20,62,66,.12)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:17px;white-space:nowrap}
+.logo img{height:48px;width:auto;flex:none}
+
+/* regulasi */
+.reg{background:var(--bg)}
+.reg .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center}
+.reg h2{font-size:clamp(24px,2.8vw,32px)}
+.reg p{color:var(--soft);margin:0}
+.marks{display:flex;gap:16px;flex-wrap:wrap}
+.marks figure{margin:0;background:#fff;border-radius:18px;padding:14px 18px;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
+.marks img{height:110px;width:auto}
+.marks figcaption{font-size:13px;color:#4a6466;margin-top:6px;text-align:center}
+@media(max-width:760px){.reg .wrap{grid-template-columns:minmax(0,1fr)}.marks img{height:90px}}
+
+/* social */
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}
+.soc a:hover{background:var(--sun);color:var(--sun-ink)}
+.soc svg{width:20px;height:20px}
+.contact a{text-decoration:none}
+.contact a:hover{text-decoration:underline}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;opacity:.8;font-weight:600}
+nav ul a:hover{opacity:1}
+nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
+@media(max-width:1080px){nav ul{display:none}nav .btn{margin-left:auto}}
+nav ul a,nav .btn{white-space:nowrap}
+@media(max-width:420px){.logo span{font-size:15px}nav .btn{padding:8px 14px}}
+
+/* hero */
+.hero{background:var(--em);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.2'%3E%3Cpath d='M40 8l9 23 23 9-23 9-9 23-9-23-23-9 23-9z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E")}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:#cde3e3}
+.hero .tag{font-size:clamp(42px,6.6vw,80px);line-height:1;font-weight:800;color:var(--sun);margin-bottom:22px;letter-spacing:-.02em}
+.hero .tag span{display:block}
+.hero .tag span+span{color:#fff;font-size:.78em;margin-top:.12em}
+.hero .tag span+span::after{content:"";display:block;width:84px;height:6px;border-radius:3px;background:var(--sun);margin-top:18px}
+.hero .sub{font-size:clamp(20px,2.2vw,26px);font-weight:700;color:#fff;line-height:1.3;margin-bottom:12px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 22px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:0;color:#cde3e3;font-size:15px}
+.trust li{display:flex;gap:8px;align-items:center}
+.trust li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.art{margin:0;display:grid;justify-items:center;gap:14px;position:relative}
+.art::before{content:"";position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1f5a5e,rgba(31,90,94,0) 70%);top:50%;left:50%;translate:-50% -54%}
+.cert{position:relative;width:min(100%,400px);transform:rotate(-3deg)}
+.cert img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 28px 50px rgba(0,0,0,.35),0 0 0 6px #fff}
+.badge{position:absolute;right:-14px;bottom:18%;display:flex;align-items:center;gap:8px;background:var(--sun);color:var(--sun-ink);font-weight:800;font-size:15px;padding:10px 16px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.3);transform:rotate(3deg)}
+.badge svg{width:20px;height:20px}
+.art figcaption{position:relative;font-size:13px;color:#a8c8c9;text-align:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cert{width:min(86%,360px)}.badge{right:-6px}}
+
+/* urgency strip */
+.strip{background:var(--sun);color:var(--sun-ink);padding:16px max(5vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.strip p{margin:0;font-weight:600;max-width:none}
+.strip a{font-weight:800}
+
+/* tentang: visi misi */
+.vm{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+.vm-card{background:var(--card);border-radius:22px;padding:clamp(22px,3vw,36px)}
+.vm-ttl{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.vm-ttl .ic{width:56px;height:56px;border-radius:16px;background:var(--em);display:grid;place-items:center;flex:none}
+.vm-ttl .ic svg{width:30px;height:30px}
+.vm-ttl h3{font-size:30px;font-weight:800;margin:0}
+.visi p{font-size:20px;line-height:1.6;font-weight:600;max-width:none;margin:0}
+.misi ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;counter-reset:m}
+.misi li{counter-increment:m;border-bottom:1px solid var(--line);padding-bottom:16px}
+.misi li:last-child{border-bottom:0;padding-bottom:0}
+.misi summary{list-style:none;display:grid;grid-template-columns:40px 1fr 28px;gap:14px;align-items:center;cursor:pointer;font-size:18px;font-weight:700;line-height:1.35}
+.misi summary::-webkit-details-marker{display:none}
+.misi details summary::after,.misi details[open] summary::after{content:none;display:none}
+.misi details summary{padding:4px 0;min-height:0}
+.misi summary::before{content:counter(m);width:40px;height:40px;border-radius:50%;background:var(--sun);color:var(--sun-ink);font-weight:800;display:grid;place-items:center}
+.misi summary:hover .mt{color:var(--em2)}
+.misi summary:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:8px}
+.misi .tg{width:26px;height:26px;border:2px solid currentColor;border-radius:6px;position:relative;opacity:.8}
+.misi .tg::before,.misi .tg::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:currentColor;transform:translate(-50%,-50%)}
+.misi .tg::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s}
+.misi details[open] .tg::after{transform:translate(-50%,-50%) rotate(0deg)}
+.misi details p{margin:12px 0 0 54px;color:var(--soft);max-width:none;animation:mfade .25s ease}
+@keyframes mfade{from{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.misi details p{animation:none}.misi .tg::after{transition:none}}
+@media(max-width:860px){.vm{grid-template-columns:1fr}}
+/* corporate value */
+.cv{background:#123d40;color:#fff}
+.cv h2{text-align:center}
+.cv-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px}
+.cv-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px}
+.cv-list li{display:flex;align-items:center;gap:22px;font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.1}
+.cv-list svg{width:56px;height:56px;flex:none}
+.cv-list b{color:var(--sun)}
+.cv-list small{display:block;font-size:15px;font-weight:500;color:#a8c8c9;margin-top:6px;line-height:1.4}
+.cv figure{margin:0}
+.cv figure img{width:100%;height:auto;display:block}
+.cv figcaption{font-size:14px;color:#cfe3e3;margin-top:12px;line-height:1.5}
+@media(max-width:860px){.cv-grid{grid-template-columns:1fr}}
+/* services */
+.lead{color:var(--soft);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:32px}
+.svc{background:var(--card);border-radius:18px;padding:26px}
+.svc .ic{width:48px;height:48px;border-radius:14px;background:var(--em);display:grid;place-items:center;margin-bottom:16px}
+.svc .ic svg{width:26px;height:26px}
+.svc p{color:var(--soft);margin:0}
+
+/* portofolio */
+.pf-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.pf-head p{color:var(--soft);font-size:18px;margin:0}
+@media(max-width:820px){.pf-head{grid-template-columns:minmax(0,1fr)}}
+.pf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,220px);gap:14px;margin-top:32px}
+.pf figure{margin:0;position:relative;border-radius:18px;overflow:hidden;grid-row:span 2;background:var(--card)}
+.pf .wide{grid-column:span 2}
+.pf img{width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block}
+.pf figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(to top,rgba(10,30,32,.85),rgba(10,30,32,0))}
+.pf .stat{grid-row:span 2;border-radius:18px;background:var(--sun);color:var(--sun-ink);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.pf .stat b{display:block;font-size:clamp(30px,3.4vw,44px);line-height:1;font-weight:800;color:#143e42}
+.pf .stat span{font-size:16px;font-weight:600}
+.pf .stat .btn{background:#143e42;color:#fff;align-self:flex-start}
+@media(max-width:760px){.pf{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}}
+/* mitra */
+.mitra{padding-top:0}
+.mitra h2{text-align:center;margin-bottom:8px}
+.mitra .lead{text-align:center;margin:0 auto}
+.marq{margin-top:28px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mtrack{display:flex;gap:16px;width:max-content;animation:marq 65s linear infinite;padding-block:6px}
+.marq:hover .mtrack,.marq:focus-within .mtrack{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(calc(-50% - 8px))}}
+.logo-card{flex:none;width:200px;height:120px;background:#fff;border-radius:16px;display:grid;place-items:center;padding:14px 18px;box-shadow:0 0 0 1px var(--line)}
+.logo-card img{max-width:100%;max-height:88px;width:auto;height:auto;object-fit:contain}
+@media(max-width:600px){.logo-card{width:150px;height:96px}.logo-card img{max-height:66px}}
+@media(prefers-reduced-motion:reduce){.marq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.mtrack{animation:none}.mtrack [aria-hidden]{display:none}}
+/* steps */
+.steps-band{background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:36px;counter-reset:s}
+.step{position:relative;padding:0 18px 24px 0}
+.step .dot{width:44px;height:44px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:800;position:relative;z-index:1}
+.step::after{content:"";position:absolute;top:21px;left:44px;right:0;height:2px;background:var(--line)}
+.step:last-child::after{display:none}
+.step h3{margin-top:14px}
+.step p{color:var(--soft);font-size:15px;margin:0}
+.step .who{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--em2);background:light-dark(#fde8d7,#1a4245);padding:3px 10px;border-radius:999px}
+:root[data-theme=dark] .step .who{color:#ffb37a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .step .who{color:#ffb37a}}
+@media(max-width:700px){.step::after{display:none}}
+
+/* checker */
+.check{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.check{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--em);color:#fff;border-radius:24px;padding:clamp(22px,3vw,36px)}
+.q{border:0;padding:0;margin:0 0 20px}
+.q legend{font-weight:700;margin-bottom:10px;font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25);font-size:15px;font-weight:500}
+.opts input:checked+span{background:var(--sun);color:var(--sun-ink);box-shadow:none;font-weight:700}
+.opts input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-weight:700;font-size:15px}
+.field input{font-size:16px;font-family:inherit;min-height:48px;padding:10px 14px;border-radius:12px;border:0;background:#fff;color:#0c2a21}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.result{margin-top:8px;background:rgba(255,255,255,.07);border-radius:16px;padding:18px 20px}
+.result strong{color:var(--sun);font-size:20px;display:block;margin-bottom:4px}
+.result p{color:#d5e8e8;margin:0 0 14px;font-size:15px}
+.small{font-size:13px;color:var(--soft)}
+.panel .small{color:#a8c8c9}
+
+.why{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.why li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px}
+.why li svg{width:36px;height:36px}
+.why b{display:block}
+.why span{color:var(--soft);font-size:15px}
+
+/* faq */
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 36px 14px 0;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:26px;color:var(--em2);font-weight:500}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft)}
+
+/* final cta */
+.final{background:var(--em);color:#fff;position:relative;overflow:hidden}
+.final .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+.final p{color:#cde3e3;font-size:18px}
+.contact{background:rgba(255,255,255,.07);border-radius:20px;padding:24px;display:grid;gap:12px}
+.contact div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px}
+.contact div:last-child{border:0;padding:0}
+.contact dt{color:#a8c8c9}
+.contact dd{margin:0;font-weight:700;text-align:right}
+@media(max-width:820px){.final .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact dd{max-width:32ch}
+footer{background:#0c2a2d;color:#a8c8c9;padding:36px max(5vw,16px) 28px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center}
+footer .fl{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+footer .chip{background:#fff;border-radius:14px;padding:8px 10px;display:grid}
+footer .chip img{height:56px;width:auto}
+footer address{font-style:normal;max-width:40ch}
+footer .copy{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
+
+/* floating WA */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:20;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.fab svg{width:30px;height:30px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Jayakarta Halal Center, ke atas">
+      <img src="img/jhc-logo.png" alt="" width="51" height="48">
+      <span>Jayakarta Halal Center</span>
+    </a>
+    <ul>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#layanan">Layanan</a></li>
+      <li><a href="#portofolio">Portofolio</a></li>
+      <li><a href="#mitra">Mitra</a></li>
+      <li><a href="#alur">Alur</a></li>
+      <li><a href="#cek">Cek kesiapan</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn sun" href="#cek">Konsultasi gratis</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1 class="tag"><span>Solusi Halal Brand</span> <span>Handal, Cepat, Legal</span></h1>
+      <p class="sub">Sertifikat halal produk Anda, kami urus dari awal sampai terbit.</p>
+      <p>Jayakarta Halal Center mendampingi UMKM hingga industri menyiapkan dokumen, Sistem Jaminan Produk Halal, dan pendaftaran di SIHALAL BPJPH, supaya Anda bisa fokus berjualan.</p>
+      <div class="ctas">
+        <a class="btn sun" href="#cek">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
+          Cek kesiapan halal 1 menit
+        </a>
+        <a class="btn ghost wa-link" href="https://wa.me/6285117021977" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1.9.4 1.8 1 2.6 1 1.5 2.3 2.7 3.9 3.5.5.2.9.4 1.4.5.5.2 1.1.2 1.6.1.6-.1 1.2-.5 1.5-1 .2-.4.2-.8.1-1.1l-.6-.3z"/></svg>
+          Chat WhatsApp
+        </a>
+      </div>
+      <ul class="trust">
+        <li>Pendampingan jalur reguler &amp; self declare</li>
+        <li>Pelatihan penyelia halal</li>
+        <li>Penyusunan manual SJPH</li>
+      </ul>
+    </div>
+
+    <figure class="art">
+      <div class="cert">
+        <img src="img/sertifikat-contoh.jpg" alt="Contoh sertifikat halal yang diterbitkan BPJPH, dengan nama pelaku usaha, alamat, nomor sertifikat, dan kode QR disamarkan" width="620" height="868">
+        <span class="badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Sertifikat terbit
+        </span>
+      </div>
+      <figcaption>Contoh sertifikat halal dari BPJPH. Data pelaku usaha disamarkan.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <p>Kewajiban sertifikasi halal di Indonesia berlaku bertahap sesuai UU 33/2014 dan aturan turunannya. Jangan sampai produk Anda tertinggal.</p>
+    <a href="#cek">Cek posisi usaha Anda &rarr;</a>
+  </div>
+</div>
+
+<section class="band reg" aria-labelledby="reg-h">
+  <div class="wrap">
+    <div>
+      <h2 id="reg-h">Pendampingan mengacu pada ketentuan BPJPH</h2>
+      <p>Setiap dokumen dan langkah kami susun mengikuti ketentuan Badan Penyelenggara Jaminan Produk Halal (BPJPH), hingga produk Anda berhak mencantumkan label Halal Indonesia.</p>
+      <p class="small" style="margin-top:12px">Jayakarta Halal Center adalah konsultan independen, bukan bagian dari BPJPH. Logo di samping milik BPJPH dan ditampilkan sebagai rujukan.</p>
+    </div>
+    <div class="marks">
+      <figure><img src="img/bpjph.png" alt="Logo Badan Penyelenggara Jaminan Produk Halal (BPJPH)" width="730" height="740"><figcaption>BPJPH</figcaption></figure>
+      <figure><img src="img/halal-indonesia.png" alt="Label Halal Indonesia" width="430" height="730"><figcaption>Label Halal Indonesia</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tentang" aria-labelledby="tentang-h">
+  <div class="wrap">
+    <h2 id="tentang-h">Tentang Jayakarta Halal Center</h2>
+    <p class="lead">Arah dan komitmen kami dalam mendampingi pelaku usaha menuju produk halal.</p>
+    <div class="vm">
+      <div class="vm-card visi">
+        <div class="vm-ttl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="#fff"/></svg></span><h3>Visi</h3></div>
+        <p>Menjadi pusat layanan fasilitasi sertifikasi dan edukasi halal yang terpercaya dan berdaya saing global, serta berkontribusi dalam mewujudkan kehidupan yang sesuai prinsip syariah.</p>
+      </div>
+      <div class="vm-card misi">
+        <div class="vm-ttl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg></span><h3>Misi</h3></div>
+        <ol>
+          <li><details><summary><span class="mt">Menyediakan Layanan Sertifikasi Halal yang Kredibel dan Profesional</span><span class="tg" aria-hidden="true"></span></summary><p>Memberikan layanan sertifikasi halal yang cepat, akurat, dan sesuai standar internasional. Menjamin transparansi dan kepercayaan dalam setiap proses sertifikasi.</p></details></li>
+          <li><details><summary><span class="mt">Meningkatkan Kesadaran dan Pemahaman tentang Halal</span><span class="tg" aria-hidden="true"></span></summary><p>Menyelenggarakan program edukasi, pelatihan, dan kampanye kesadaran halal bagi masyarakat dan industri. Mendorong penerapan prinsip halal di berbagai aspek kehidupan.</p></details></li>
+          <li><details><summary><span class="mt">Memperluas Jaringan dan Kerja Sama Strategis</span><span class="tg" aria-hidden="true"></span></summary><p>Membangun kemitraan dengan lembaga pemerintah, swasta, dan komunitas nasional dan internasional. Mendukung pertumbuhan industri halal melalui sinergi antar pemangku kepentingan.</p></details></li>
+          <li><details><summary><span class="mt">Mewujudkan Tata Kelola yang Profesional dan Amanah</span><span class="tg" aria-hidden="true"></span></summary><p>Mengelola Jayakarta Halal Center dengan prinsip transparansi, akuntabilitas, dan keadilan. Meningkatkan kompetensi sumber daya manusia untuk mendorong operasional yang unggul.</p></details></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band cv" id="nilai" aria-labelledby="cv-h">
+  <div class="wrap">
+    <h2 id="cv-h">Corporate Value</h2>
+    <div class="cv-grid">
+      <ul class="cv-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="4.5" cy="10" r="2"/><circle cx="19.5" cy="10" r="2"/><path d="M1.5 18a3.5 3.5 0 0 1 4-3.4M22.5 18a3.5 3.5 0 0 0-4-3.4"/></svg><span><b>H</b>andal</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l4-4 4 2 3-2 3 1 6 3"/><path d="M6 7v6l5 5 2-1 1 1 2-1 1 1 3-3"/><path d="M11 13l2 2M13 11l3 3"/></svg><span><b>A</b>manah</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="12" r="7"/><path d="M15 8v4l3 2"/><path d="M1 9h4M2 12h3M1 15h4"/></svg><span><b>L</b>ayanan Cepat</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg><span><b>A</b>daptif</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6.5"/><path d="M9 9.2l2 2 4-4"/><path d="M8.5 14.5L7 22l5-2.5 5 2.5-1.5-7.5"/></svg><span><b>L</b>egal</span></li>
+      </ul>
+      <figure>
+        <img src="img/peresmian-jhc.jpg" alt="Momen peresmian Jayakarta Halal Center dengan layar menampilkan logo JHC" width="520" height="455" loading="lazy">
+        <figcaption>Jayakarta Halal Center (JHC) diresmikan secara langsung oleh <b><i>Prof. H. Anies Rasyid Baswedan, S.E., M.P.P., Ph.D.</i></b> pada tanggal 4 Januari 2025 di Gedung Pusat Dakwah Hidayatullah, Jakarta Timur, DKI Jakarta.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="layanan">
+  <div class="wrap">
+    <h2>Satu tim untuk seluruh proses halal</h2>
+    <p class="lead">Kami bekerja di sisi Anda: menerjemahkan regulasi menjadi daftar tugas yang jelas, lalu ikut mengerjakannya.</p>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="band" id="portofolio">
+  <div class="wrap">
+    <div class="pf-head">
+      <h2>Berpengalaman mendampingi ratusan pelaku usaha dari skala kecil hingga besar</h2>
+      <p>Dari meja konsultasi hingga lantai produksi, gudang, dapur, dan restoran: tim kami turun langsung ke lokasi klien untuk memastikan setiap proses siap diperiksa.</p>
+    </div>
+    <div class="pf">
+      <figure class="wide"><img src="img/portfolio/p6.jpg" alt="Tim pendamping halal berjas lab bersama staf di area produksi" width="1200" height="900" loading="lazy"><figcaption>Pendampingan di area produksi</figcaption></figure>
+      <figure><img src="img/portfolio/p5.jpg" alt="Diskusi dokumen bersama klien di meja kantor" width="900" height="1200" loading="lazy"><figcaption>Konsultasi &amp; telaah dokumen</figcaption></figure>
+      <figure><img src="img/portfolio/p9.jpg" alt="Tim pendamping bersama pengelola restoran" width="901" height="1200" loading="lazy"><figcaption>Pendampingan restoran</figcaption></figure>
+      <figure class="wide"><img src="img/portfolio/p8.jpg" alt="Tim pendamping bersama pengelola dapur program pemenuhan gizi" width="1200" height="900" loading="lazy"><figcaption>Pendampingan dapur penyedia makanan</figcaption></figure>
+      <figure><img src="img/portfolio/p7.jpg" alt="Tim pendamping bersama pengelola gudang produk peralatan dapur" width="900" height="1200" loading="lazy"><figcaption>Pemeriksaan gudang &amp; penyimpanan</figcaption></figure>
+      <div class="stat">
+        <div><b>Ratusan</b><span>pelaku usaha telah kami dampingi, dari UMKM hingga industri.</span></div>
+        <a class="btn wa-link" href="https://wa.me/6285117021977" target="_blank" rel="noopener">Jadi yang berikutnya</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band mitra" id="mitra" aria-labelledby="mitra-h">
+  <div class="wrap">
+    <h2 id="mitra-h">Mitra Kami</h2>
+    <p class="lead">Pelaku usaha yang telah mempercayakan pendampingan halalnya kepada Jayakarta Halal Center.</p>
+  </div>
+  <div class="marq"><div class="mtrack" id="mtrack"></div></div>
+</section>
+
+<section class="band steps-band" id="alur">
+  <div class="wrap">
+    <h2>Lima langkah menuju sertifikat</h2>
+    <p class="lead">Alur mengikuti sistem SIHALAL BPJPH. Bagian yang kami tangani ditandai di tiap langkah.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="cek">
+  <div class="wrap check">
+    <div>
+      <h2>Cek kesiapan halal dalam satu menit</h2>
+      <p class="lead">Jawab empat pertanyaan, dan kami beri gambaran jalur sertifikasi yang paling mungkin untuk usaha Anda. Hasilnya bisa langsung dikirim ke konsultan kami lewat WhatsApp.</p>
+      <ul class="why">
+        <li>
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#f58a34"/><path d="M11 18.5l4.5 4.5 9.5-10" fill="none" stroke="#2a1200" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Konsultasi awal gratis</b><span>Tanpa komitmen. Anda tahu biaya dan jadwal sebelum memutuskan.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#f58a34"/><path d="M11 18.5l4.5 4.5 9.5-10" fill="none" stroke="#2a1200" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Daftar dokumen yang jelas</b><span>Kami kirim checklist sesuai jenis produk dan jalur Anda.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#f58a34"/><path d="M11 18.5l4.5 4.5 9.5-10" fill="none" stroke="#2a1200" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Didampingi sampai terbit</b><span>Termasuk saat audit LPH dan jika ada revisi dari BPJPH.</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <form class="panel" id="quiz" novalidate>
+      <fieldset class="q">
+        <legend>1. Apa jenis produk Anda?</legend>
+        <div class="opts">
+          <label><input type="radio" name="jenis" id="j1" value="Makanan/minuman" checked><span>Makanan &amp; minuman</span></label>
+          <label><input type="radio" name="jenis" id="j2" value="Kosmetik"><span>Kosmetik</span></label>
+          <label><input type="radio" name="jenis" id="j3" value="Obat/suplemen"><span>Obat &amp; suplemen</span></label>
+          <label><input type="radio" name="jenis" id="j4" value="Restoran/katering"><span>Restoran &amp; katering</span></label>
+          <label><input type="radio" name="jenis" id="j5" value="Barang gunaan"><span>Barang gunaan</span></label>
+          <label><input type="radio" name="jenis" id="j6" value="Jasa penyembelihan"><span>Jasa penyembelihan</span></label>
+          <label><input type="radio" name="jenis" id="j7" value="Jasa lainnya"><span>Jasa lainnya</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>2. Skala usaha?</legend>
+        <div class="opts">
+          <label><input type="radio" name="skala" id="s1" value="Mikro/kecil" checked><span>Mikro / kecil</span></label>
+          <label><input type="radio" name="skala" id="s2" value="Menengah"><span>Menengah</span></label>
+          <label><input type="radio" name="skala" id="s3" value="Besar"><span>Besar</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>3. Ada bahan hewani, daging, atau proses berisiko?</legend>
+        <div class="opts">
+          <label><input type="radio" name="hewani" id="h1" value="Tidak" checked><span>Tidak ada</span></label>
+          <label><input type="radio" name="hewani" id="h2" value="Ya"><span>Ya, ada</span></label>
+          <label><input type="radio" name="hewani" id="h3" value="Belum yakin"><span>Belum yakin</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>4. Sudah punya NIB?</legend>
+        <div class="opts">
+          <label><input type="radio" name="nib" id="n1" value="Sudah" checked><span>Sudah</span></label>
+          <label><input type="radio" name="nib" id="n2" value="Belum"><span>Belum</span></label>
+        </div>
+      </fieldset>
+      <div class="two">
+        <div class="field"><label for="nama">Nama Anda</label><input id="nama" autocomplete="name" placeholder="mis. Siti Rahma"></div>
+        <div class="field"><label for="usaha">Nama usaha</label><input id="usaha" autocomplete="organization" placeholder="mis. Dapur Siti"></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <strong id="rTitle"></strong>
+        <p id="rText"></p>
+        <a class="btn sun" id="rWa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          Kirim hasil &amp; jadwalkan konsultasi
+        </a>
+      </div>
+      <p class="small" style="margin:14px 0 0">Hasil ini perkiraan awal, bukan keputusan resmi. Jalur final ditentukan setelah konsultan meninjau bahan dan proses produksi Anda.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band steps-band" id="faq">
+  <div class="wrap faq">
+    <h2>Pertanyaan yang sering diajukan</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="final band" id="kontak">
+  <div class="wrap">
+    <div>
+      <h2>Siap membuat produk Anda dipercaya lebih banyak pembeli?</h2>
+      <p>Ceritakan produk Anda hari ini. Konsultan kami akan membalas dengan langkah awal, perkiraan biaya, dan jadwal pendampingan.</p>
+      <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+        <a class="btn sun wa-link" href="https://wa.me/6285117021977" target="_blank" rel="noopener">Mulai konsultasi gratis</a>
+        <a class="btn ghost" href="#cek">Cek kesiapan dulu</a>
+      </div>
+    </div>
+    <dl class="contact">
+      <div><dt>WhatsApp</dt><dd><a class="wa-link" href="https://wa.me/6285117021977" target="_blank" rel="noopener">0851-1702-1977</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:jayakartahalalcenter@gmail.com">jayakartahalalcenter@gmail.com</a></dd></div>
+      <div><dt>Kantor</dt><dd>Jl. Assyafi'iyah No.247, RT.3/RW.5, Cilangkap, Cipayung, Jakarta Timur, DKI Jakarta 13870</dd></div>
+      <div><dt>Media sosial</dt><dd><span class="soc"></span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <span class="chip"><img src="img/jhc-logo.png" alt="Jayakarta Halal Center" width="59" height="56"></span>
+      <address>Jl. Assyafi'iyah No.247, RT.3/RW.5, Cilangkap, Cipayung, Jakarta Timur, DKI Jakarta 13870<br>
+        WhatsApp 0851-1702-1977 · jayakartahalalcenter@gmail.com</address>
+    </div>
+    <span class="copy">&copy; 2026 Jayakarta Halal Center · Solusi Halal Brand Handal, Cepat, Legal</span>
+  </div>
+</footer>
+
+<a class="fab wa-link" href="https://wa.me/6285117021977" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1.9.4 1.8 1 2.6 1 1.5 2.3 2.7 3.9 3.5.5.2.9.4 1.4.5.5.2 1.1.2 1.6.1.6-.1 1.2-.5 1.5-1 .2-.4.2-.8.1-1.1l-.6-.3z"/></svg>
+</a>
+
+<script>
+{
+const WA = '6285117021977'; // 0851-1702-1977
+
+// Isi link akun media sosial di sini (kosongkan bila belum ada)
+const SOCIAL = [
+  ['Instagram', 'https://www.instagram.com/jayakartahalalcenter/', '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/>'],
+  ['Facebook', 'https://www.facebook.com/jayakartahalalcenter/', '<path fill="currentColor" d="M14 8V6.5c0-.8.4-1.5 1.6-1.5H17V2h-2.6C11.6 2 11 4 11 5.9V8H9v3h2v11h3V11h2.6l.4-3z"/>'],
+  ['TikTok', 'https://www.tiktok.com/@jhc_official', '<path fill="currentColor" d="M16.5 2h-3v13.2a2.8 2.8 0 1 1-2.8-2.8c.3 0 .6 0 .8.1V9.4a5.9 5.9 0 1 0 5 5.8V8.6a7.6 7.6 0 0 0 4.5 1.4V7a4.5 4.5 0 0 1-4.5-5z"/>'],
+  ['YouTube', 'https://www.youtube.com/@JayakartaHalalCenter', '<path fill="currentColor" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15.1V8.9l5.2 3.1z"/>']
+];
+const socHTML = SOCIAL.map(([n, url, d]) =>
+  `<a href="${url || '#kontak'}" ${url ? 'target="_blank" rel="noopener"' : ''} aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></a>`).join('');
+for (const el of document.querySelectorAll('.soc')) el.innerHTML = socHTML;
+const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="#f58a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+
+const services = [
+  ['Pendampingan sertifikasi reguler', 'Untuk produk dengan bahan atau proses kritis. Kami siapkan dokumen, koordinasi dengan LPH, dan dampingi audit hingga sertifikat terbit.', '<path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/>'],
+  ['Pendampingan self declare', 'Untuk usaha mikro dan kecil dengan produk berisiko rendah. Kami bantu cek kelayakan dan pengisian ikrar di SIHALAL.', '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>'],
+  ['Penyusunan manual SJPH', 'Dokumen Sistem Jaminan Produk Halal disusun sesuai kondisi dapur atau pabrik Anda, bukan template asal tempel.', '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'],
+  ['Pelatihan penyelia halal', 'Membekali tim internal yang akan menjadi penyelia halal: kriteria bahan, titik kritis, dan pencatatan harian.', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'],
+  ['Telaah bahan & pemasok', 'Kami periksa daftar bahan, dokumen pendukung pemasok, dan rekomendasi pengganti bila ada bahan yang bermasalah.', '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>'],
+  ['Audit internal & perpanjangan', 'Simulasi audit sebelum LPH datang, serta pemeliharaan sistem agar sertifikat tetap berlaku dan siap diperbarui.', '<path d="M4 12a8 8 0 0 1 14-5l2 2"/><path d="M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-5h5"/>']
+];
+document.getElementById('svc').innerHTML = services.map(([t, p, d]) =>
+  `<article class="svc"><div class="ic">${ic(d)}</div><h3>${t}</h3><p>${p}</p></article>`).join('');
+
+const steps = [
+  ['Konsultasi & pemetaan', 'Kami pelajari produk, bahan, dan proses untuk menentukan jalur yang tepat.', 'Kami tangani'],
+  ['Persiapan dokumen', 'NIB, daftar bahan, alur produksi, dan manual SJPH dirapikan.', 'Kami tangani'],
+  ['Pengajuan di SIHALAL', 'Permohonan diajukan ke BPJPH beserta seluruh lampiran.', 'Kami dampingi'],
+  ['Pemeriksaan LPH', 'Auditor LPH memeriksa dokumen dan lokasi produksi.', 'Kami dampingi'],
+  ['Sertifikat terbit', 'Setelah ketetapan halal, sertifikat diterbitkan BPJPH.', 'Kami pantau']
+];
+document.getElementById('steps').innerHTML = steps.map(([t, p, w], i) =>
+  `<div class="step"><div class="dot">${i + 1}</div><h3>${t}</h3><p>${p}</p><span class="who">${w}</span></div>`).join('');
+
+const faqs = [
+  ['Berapa lama proses sertifikasi halal?', 'Tergantung jalur dan kesiapan dokumen. Jalur self declare umumnya lebih singkat daripada jalur reguler. Saat konsultasi awal, kami beri perkiraan jadwal untuk kasus Anda.'],
+  ['Apa beda jalur self declare dan reguler?', 'Self declare ditujukan bagi usaha mikro dan kecil dengan produk berisiko rendah dan bahan yang sudah jelas kehalalannya, dengan verifikasi oleh pendamping PPH. Jalur reguler melibatkan pemeriksaan oleh Lembaga Pemeriksa Halal (LPH).'],
+  ['Apakah Jayakarta Halal Center yang menerbitkan sertifikat?', 'Tidak. Sertifikat halal diterbitkan oleh BPJPH. Peran kami adalah konsultan dan pendamping agar pengajuan Anda lengkap, rapi, dan lancar melewati pemeriksaan.'],
+  ['Dokumen apa yang perlu saya siapkan?', 'Umumnya NIB, data produk, daftar bahan beserta dokumen pendukungnya, alur proses produksi, dan manual SJPH. Kami kirimkan checklist lengkap sesuai jenis produk Anda.'],
+  ['Berapa biaya jasa pendampingan?', 'Biaya jasa disesuaikan dengan jumlah produk, jalur, dan kompleksitas proses. Konsultasi awal gratis, dan Anda menerima penawaran tertulis sebelum pekerjaan dimulai.']
+];
+document.getElementById('faqs').innerHTML = faqs.map(([q, a], i) =>
+  `<details${i === 0 ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+
+const mitra = [
+  ['m10.png', 'Mufid Super Hexagonal'], ['m11.png', 'Mie Ayam Chili Oil Bang Ade'], ['m12.png', 'Pawon Ambu Je99er Catering'],
+  ['m13.png', 'PT Antang Sawit Perkasa'], ['m14.png', 'MT Farm'], ['m15.png', 'Seoul Tteoki'], ['m16.png', 'SPPG Badan Gizi Nasional'],
+  ['m17.png', 'Kebuli Bin Jafar'], ['m18.png', 'Nusa Sari Pangan'], ['m19.png', 'Pakocha'], ['m20.png', 'One Man Show'],
+  ['m21.png', 'Alexander'], ['m22.png', 'Jovan'], ['m23.png', 'Boga Warisan Abbadi'], ['m24.png', 'Seoul Cafe Korean Food'],
+  ['m25.png', 'RanNur Halal & Healthy Food'], ['m26.png', 'Bakmi Hejo'], ['m27.png', 'Diza Foods'],
+  ['m28.png', 'Muliya'], ['m29.png', 'Lestari Farm']
+];
+const mset = hidden => `<div class="mset" style="display:flex;gap:16px"${hidden ? ' aria-hidden="true"' : ''}>` +
+  mitra.map(([f, n]) => `<div class="logo-card"><img src="img/mitra/${f}" alt="${hidden ? '' : 'Logo ' + n}" decoding="async" title="${n}"></div>`).join('') + '</div>';
+document.getElementById('mtrack').innerHTML = mset(false) + mset(true);
+const waUrl = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+for (const a of document.querySelectorAll('.wa-link'))
+  a.href = waUrl('Halo Jayakarta Halal Center, saya ingin konsultasi gratis tentang sertifikasi halal.');
+
+const form = document.getElementById('quiz');
+const val = n => form.querySelector(`input[name="${n}"]:checked`)?.value || '';
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function evaluate() {
+  const j = val('jenis'), s = val('skala'), h = val('hewani'), n = val('nib');
+  let title, text;
+  const small = s === 'Mikro/kecil';
+  if (j === 'Jasa penyembelihan') {
+    title = 'Jalur reguler dengan juru sembelih halal';
+    text = 'Jasa penyembelihan diperiksa melalui jalur reguler oleh LPH, termasuk kompetensi juru sembelih halal dan fasilitas rumah potong. Kami dampingi persiapan dokumen hingga audit.';
+  } else if (j === 'Barang gunaan' || j === 'Jasa lainnya') {
+    title = 'Perlu pemetaan bahan & proses';
+    text = j === 'Barang gunaan'
+      ? 'Barang gunaan (misalnya pakaian, peralatan makan, atau kemasan) dinilai dari bahan yang dipakai. Kami petakan bahan dan sumbernya untuk menentukan jalur yang tepat.'
+      : 'Jasa seperti penyimpanan, distribusi, pengemasan, atau penjualan dinilai dari alur penanganan produk. Kami bantu menyusun SJPH dan pengajuan sesuai jenis jasa Anda.';
+  } else if (small && h === 'Tidak' && j === 'Makanan/minuman') {
+    title = 'Berpeluang jalur self declare';
+    text = 'Usaha mikro/kecil dengan bahan berisiko rendah biasanya bisa menempuh jalur self declare. Kami bantu pastikan kelayakannya dan siapkan ikrar di SIHALAL.';
+  } else if (h === 'Belum yakin') {
+    title = 'Perlu telaah bahan dulu';
+    text = 'Status bahan menentukan jalur. Kirim daftar bahan Anda, konsultan kami akan menilai apakah cukup self declare atau perlu jalur reguler.';
+  } else {
+    title = 'Disarankan jalur reguler';
+    text = 'Dengan skala dan jenis produk ini, pengajuan umumnya melalui pemeriksaan LPH. Kami dampingi penyusunan SJPH, dokumen, hingga audit.';
+  }
+  if (n === 'Belum') text += ' Langkah pertama: urus NIB lewat OSS. Kami bisa bantu juga.';
+  document.getElementById('rTitle').textContent = title;
+  document.getElementById('rText').textContent = text;
+
+  const nama = document.getElementById('nama').value.trim();
+  const usaha = document.getElementById('usaha').value.trim();
+  const msg = [
+    'Halo Jayakarta Halal Center, saya ingin konsultasi sertifikasi halal.',
+    nama && `Nama: ${nama}`, usaha && `Usaha: ${usaha}`,
+    `Jenis produk: ${j}`, `Skala: ${s}`, `Bahan hewani/berisiko: ${h}`, `NIB: ${n}`,
+    `Hasil cek awal: ${title}`
+  ].filter(Boolean).join('\n');
+  document.getElementById('rWa').href = waUrl(msg);
+}
+form.addEventListener('input', evaluate);
+form.addEventListener('change', evaluate);
+form.addEventListener('submit', e => e.preventDefault());
+evaluate();
+}
+</script>
+</body>
+</html>
