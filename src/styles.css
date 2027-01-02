@@ -387,3 +387,26 @@ nav .wrap>ul a[aria-current]{opacity:1}
 .person.lead-card .av{background:var(--sun);color:var(--sun-ink);box-shadow:0 0 0 4px var(--em),0 0 0 6px #fff}
 .org-link{width:2px;height:28px;background:var(--line);margin:-18px auto 0}
 @media(max-width:960px){.org-row.kids::after{display:none}.org-row.kids{padding-top:0;width:auto;flex-wrap:wrap}.org-row.kids::before,.org-row.kids .person::before{display:none}}
+/* share buttons */
+.share-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.share-label{font-weight:700;font-size:15px}
+.share-list{display:flex;flex-wrap:wrap;gap:8px}
+.share-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;color:#fff;transition:transform .15s,filter .15s}
+.share-btn svg{width:19px;height:19px}
+.share-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.s-wa{background:#25d366}.s-fb{background:#1877f2}.s-x{background:#000}.s-li{background:#0a66c2}.s-tg{background:#229ed9}
+.s-link{background:var(--em);color:#fff}
+.news-actions{display:inline-flex;align-items:center;gap:10px}
+.featured-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.news-share{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;flex:none;transition:border-color .15s,background .15s,color .15s}
+.news-share svg{width:17px;height:17px}
+.news-share:hover{border-color:var(--sun);background:var(--sun);color:var(--sun-ink)}
+.featured-news .news-share{width:46px;height:46px}
+.share-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--em);color:#fff;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100}
+.share-toast.show{opacity:1;transform:translate(-50%,0)}
+.news-foot{gap:8px}
+.news-foot>span:first-child{white-space:nowrap}
+.news-foot .news-more{white-space:nowrap;font-size:14px}
+.news-actions{gap:8px}
+.news-card .news-share{width:32px;height:32px}
+.news-card .news-share svg{width:15px;height:15px}

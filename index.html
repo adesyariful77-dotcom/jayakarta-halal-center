@@ -499,6 +499,7 @@ evaluate();
     <img class="reader-img" id="readerImg" src="" alt="" hidden>
     <div id="readerContent"></div>
     <div class="source-box" id="readerSource"></div>
+    <div class="share-bar" id="readerShare"></div>
     <div class="reader-cta">
       <div>
         <strong style="display:block;font-size:17px">Siap mengurus sertifikasi halal produk Anda?</strong>
@@ -511,6 +512,7 @@ evaluate();
 
 <script type="module">
 import { DEFAULT_CONTENT, loadSiteContent } from './src/site-content.js';
+import { shareBarHTML, shareIconHTML, quickShare, copyLink } from './src/share.js';
 
 let BERITA = DEFAULT_CONTENT.berita;
 function buildCategories(items) {
@@ -628,7 +630,10 @@ function renderList() {
           </div>
           <h3>${featured.title}</h3>
           <p>${featured.excerpt}</p>
-          <button class="btn sun" type="button" data-open="${featured.slug}">Baca artikel lengkap &rarr;</button>
+          <div class="featured-actions">
+            <button class="btn sun" type="button" data-open="${featured.slug}">Baca artikel lengkap &rarr;</button>
+            ${shareIconHTML(featured)}
+          </div>
         </div>
         ${featured.image ? `<img class="featured-img" src="${featured.image}" alt="${featured.imageAlt || featured.title}" loading="lazy">` : ''}
       </article>`;
@@ -656,7 +661,10 @@ function renderList() {
       </div>
       <div class="news-foot">
         <span style="color:var(--soft)">${item.readTime}</span>
-        <button class="news-more" type="button" data-open="${item.slug}">Baca selengkapnya &rarr;</button>
+        <span class="news-actions">
+          ${shareIconHTML(item)}
+          <button class="news-more" type="button" data-open="${item.slug}">Baca selengkapnya &rarr;</button>
+        </span>
       </div>
     </article>`).join('');
 
@@ -700,7 +708,9 @@ function openArticle(slug) {
     if (block.list) return `<h3>${block.heading}</h3><ul>${block.list.map(li => `<li>${li}</li>`).join('')}</ul>`;
     return `<h3>${block.heading}</h3><p>${block.text}</p>`;
   }).join('');
+  document.getElementById('readerShare').innerHTML = shareBarHTML(item);
 
+  if (location.hash !== '#' + slug) history.replaceState(null, '', '#' + slug);
   if (!modal.open) modal.showModal();
   stopAutoSlide();
   modal.querySelector('.reader-body').scrollTop = 0;
@@ -708,6 +718,9 @@ function openArticle(slug) {
 
 function closeArticle() {
   if (modal.open) modal.close();
+  if (location.hash && BERITA.some(b => '#' + b.slug === location.hash)) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
   startAutoSlide();
 }
 
@@ -749,6 +762,13 @@ searchInput.addEventListener('input', e => {
 document.addEventListener('click', e => {
   const trigger = e.target.closest('[data-open]');
   if (trigger) openArticle(trigger.dataset.open);
+  const shareBtn = e.target.closest('[data-share]');
+  if (shareBtn) {
+    const item = BERITA.find(b => b.slug === shareBtn.dataset.share);
+    if (item) quickShare(item);
+  }
+  const copyBtn = e.target.closest('[data-copy]');
+  if (copyBtn) copyLink(copyBtn.dataset.copy);
 });
 
 readerClose.addEventListener('click', closeArticle);
